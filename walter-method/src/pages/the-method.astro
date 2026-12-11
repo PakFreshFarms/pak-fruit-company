@@ -1,0 +1,91 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import ProcessSteps from '@/components/ProcessSteps.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import { principles, process } from '@/data/site';
+import { breadcrumbs } from '@/lib/schema';
+import residence from '@/assets/images/method-residence.jpg';
+import yacht from '@/assets/images/about-yacht.jpg';
+---
+
+<BaseLayout
+  title="The Method | Private, Bespoke Wellness Coaching"
+  description="How The Walter Method works: discreet, precise, adaptable coaching for private clients, at home, between residences or at sea. Four principles and a four-step process."
+  schema={[breadcrumbs([{ name: 'The Method', path: '/the-method' }])]}
+>
+  <PageHero
+    eyebrow="The Method"
+    title="Wellness, held to the highest standard"
+    intro="A private approach to strength, conditioning and wellbeing, built for people whose lives move between homes, time zones and oceans."
+    image={residence}
+    imageAlt="A serene private residence with soft daylight across the living space"
+  />
+
+  <section class="container-text py-24 sm:py-32" aria-labelledby="philosophy-title">
+    <p class="eyebrow reveal mb-5 text-brass-deep">Philosophy</p>
+    <h2 id="philosophy-title" class="reveal display-md">A selective group of clients, by design</h2>
+    <div class="reveal lead mt-8 space-y-6 text-stone-dark">
+      <p>
+        The Walter Method works with a selective group of private clients by design. Keeping the number small means every
+        client receives Ben’s full attention, and every programme can be built with genuine care.
+      </p>
+      <p>
+        Training takes place wherever life happens to be: from a private residence, between international homes or while
+        travelling. The setting changes. The standard does not.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-mist py-24 sm:py-32" aria-labelledby="principles-title">
+    <div class="container-wide">
+      <SectionHeader eyebrow="Four principles" title="What guides every programme" id="principles-title" />
+      <ul class="mt-16 grid gap-px bg-ink/12 sm:grid-cols-2">
+        {
+          principles.map((p, i) => (
+            <li class="reveal bg-mist p-8 sm:p-12">
+              <span class="font-serif text-xl italic text-brass-deep">{['I', 'II', 'III', 'IV'][i]}</span>
+              <h3 class="mt-4 text-4xl">{p.title}</h3>
+              <p class="mt-4 max-w-md text-stone-dark">{p.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="container-wide grid items-center gap-14 py-24 sm:py-32 lg:grid-cols-2" aria-labelledby="anywhere-title">
+    <div class="reveal aspect-[5/4] overflow-hidden bg-stone">
+      <Picture
+        src={yacht}
+        alt="Open water at dusk with a superyacht on the horizon"
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        formats={['avif', 'webp']}
+        pictureAttributes={{ class: 'block h-full w-full' }}
+        class="h-full w-full object-cover"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div>
+      <p class="eyebrow reveal mb-5 text-brass-deep">In any environment</p>
+      <h2 id="anywhere-title" class="reveal display-md">From a private gym to a yacht at anchor</h2>
+      <p class="reveal lead mt-7 text-stone-dark">
+        Years spent coaching aboard private and charter superyachts taught Ben to deliver world-class sessions in any space,
+        with whatever is available, without compromise. That same adaptability travels with every client.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-ink py-24 text-ivory sm:py-32" aria-labelledby="process-title">
+    <div class="container-wide">
+      <SectionHeader eyebrow="The process" title="Four steps, one standard" tone="dark" id="process-title" />
+      <div class="mt-16"><ProcessSteps steps={process} tone="dark" /></div>
+    </div>
+  </section>
+
+  <CTABanner />
+</BaseLayout>

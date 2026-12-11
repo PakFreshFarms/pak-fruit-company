@@ -1,0 +1,115 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Button from '@/components/Button.astro';
+import StatsStrip from '@/components/StatsStrip.astro';
+import Marquee from '@/components/Marquee.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import ServiceCard from '@/components/ServiceCard.astro';
+import ProcessSteps from '@/components/ProcessSteps.astro';
+import TestimonialCarousel from '@/components/TestimonialCarousel.astro';
+import Credentials from '@/components/Credentials.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import { site, services, process } from '@/data/site';
+import { person } from '@/lib/schema';
+import hero from '@/assets/images/hero-sea.jpg';
+import residence from '@/assets/images/method-residence.jpg';
+---
+
+<BaseLayout
+  title="The Walter Method | Private Wellness Consultancy, London & Worldwide"
+  description="Private personal trainer in London and worldwide. Residential coaching, superyacht training, private gym design and wellness retreats for principals and family offices."
+  schema={[person()]}
+>
+  <PageHero
+    size="full"
+    eyebrow="Private wellness consultancy · London & worldwide"
+    title="The Walter Method"
+    intro={site.tagline}
+    image={hero}
+    imageAlt="A superyacht on a still sea at dusk, the horizon lit in soft gold"
+  >
+    <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+      <Button href="/enquire" variant="light">Begin the conversation</Button>
+      <Button href="/services" variant="outline-light">View services</Button>
+    </div>
+  </PageHero>
+
+  <StatsStrip />
+
+  <section class="container-wide py-24 sm:py-36" aria-labelledby="services-title">
+    <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+      <div class="reveal max-w-3xl">
+        <p class="eyebrow mb-5 text-brass-deep">Services</p>
+        <h2 id="services-title" class="display-md">Four ways to work with Ben, each shaped entirely around you</h2>
+      </div>
+      <div class="reveal"><Button href="/services" variant="text">All services</Button></div>
+    </div>
+    <div class="mt-16 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-4">
+      {services.map((s, i) => <ServiceCard service={s} index={i} />)}
+    </div>
+  </section>
+
+  <Marquee />
+
+  <section class="container-wide grid items-center gap-14 py-24 sm:py-36 lg:grid-cols-12" aria-labelledby="philosophy-title">
+    <div class="reveal lg:col-span-6">
+      <div class="aspect-[4/5] overflow-hidden bg-stone sm:aspect-[5/4] lg:aspect-[4/5]">
+        <Picture
+          src={residence}
+          alt="A calm private residence with soft daylight, the kind of setting where Ben coaches"
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          formats={['avif', 'webp']}
+          pictureAttributes={{ class: 'block h-full w-full' }}
+          class="h-full w-full object-cover"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+    <div class="lg:col-span-5 lg:col-start-8">
+      <p class="eyebrow reveal mb-5 text-brass-deep">Philosophy</p>
+      <h2 id="philosophy-title" class="reveal display-md">A selective group of private clients, by design</h2>
+      <p class="reveal lead mt-7 text-stone-dark">
+        The Walter Method works with a small number of clients so that each one receives Ben’s full attention. Training takes
+        place in a private residence, between international homes or while travelling, and the standard never changes with the setting.
+      </p>
+      <p class="reveal mt-5 text-stone-dark">
+        Discretion, precision, adaptability and results guide every programme. Nothing is templated and nothing is left to chance.
+      </p>
+      <div class="reveal mt-9"><Button href="/the-method" variant="secondary">Discover the method</Button></div>
+    </div>
+  </section>
+
+  <section class="bg-mist py-24 sm:py-36" aria-labelledby="process-title">
+    <div class="container-wide">
+      <div class="reveal max-w-3xl">
+        <p class="eyebrow mb-5 text-brass-deep">The process</p>
+        <h2 id="process-title" class="display-md">From a first conversation to lasting progress</h2>
+      </div>
+      <div class="mt-16"><ProcessSteps steps={process} /></div>
+    </div>
+  </section>
+
+  <section class="bg-ink py-24 text-ivory sm:py-36" aria-labelledby="stories-title">
+    <div class="container-wide grid gap-14 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="eyebrow reveal text-brass">Client stories</p>
+        <h2 id="stories-title" class="reveal display-md mt-5">In their words</h2>
+        <div class="reveal mt-8">
+          <a href="/client-stories" class="eyebrow border-b border-ivory/40 pb-1 hover:border-ivory">Read more stories</a>
+        </div>
+      </div>
+      <div class="lg:col-span-8"><TestimonialCarousel /></div>
+    </div>
+  </section>
+
+  <section class="container-wide py-24 sm:py-32" aria-labelledby="credentials-title">
+    <SectionHeader eyebrow="Credentials" title="Qualified, registered and experienced at the highest level" align="center" id="credentials-title" />
+    <div class="mt-16"><Credentials /></div>
+  </section>
+
+  <CTABanner />
+</BaseLayout>

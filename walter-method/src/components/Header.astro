@@ -1,0 +1,145 @@
+---
+import { nav, site } from '@/data/site';
+import Button from './Button.astro';
+
+interface Props { solid?: boolean }
+const { solid = false } = Astro.props;
+const current = Astro.url.pathname.replace(/\.html$/, '');
+const isActive = (href: string) => current === href || current.startsWith(href + '/');
+---
+
+<header
+  id="site-header"
+  data-solid={solid ? 'always' : undefined}
+  class:list={[
+    'group/header fixed inset-x-0 top-0 z-50 transition-[background-color,color,border-color] duration-500 ease-[var(--ease-quiet)]',
+    'border-b border-transparent text-ivory',
+    'data-[state=solid]:border-ink/10 data-[state=solid]:bg-ivory/95 data-[state=solid]:text-ink data-[state=solid]:backdrop-blur-md',
+  ]}
+  data-state={solid ? 'solid' : 'clear'}
+>
+  <div class="container-wide flex h-18 items-center justify-between gap-4 lg:h-22">
+    <a href="/" class="font-serif text-[1.3rem] leading-none tracking-wide whitespace-nowrap sm:text-[1.55rem]" aria-label={`${site.name}, home`}>
+      The Walter Method
+    </a>
+
+    <nav aria-label="Primary" class="hidden lg:block">
+      <ul class="flex items-center gap-9">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                class="eyebrow relative py-2 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-1 sm:gap-3">
+      <Button href="/enquire" variant="header" size="sm">Enquire</Button>
+      <button
+        type="button"
+        id="menu-open"
+        class="-mr-2 flex h-11 w-11 items-center justify-center lg:hidden"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        aria-label="Open menu"
+      >
+        <span aria-hidden="true" class="flex w-6 flex-col gap-[6px]">
+          <span class="h-px w-full bg-current"></span>
+          <span class="h-px w-4 self-end bg-current"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div
+  id="mobile-menu"
+  class="fixed inset-0 z-[60] flex flex-col bg-ink text-ivory opacity-0 invisible transition-[opacity,visibility] duration-500 data-[open=true]:visible data-[open=true]:opacity-100 lg:hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Site menu"
+  data-open="false"
+>
+  <div class="container-wide flex h-18 items-center justify-between">
+    <a href="/" class="font-serif text-[1.55rem] leading-none tracking-wide">The Walter Method</a>
+    <button type="button" id="menu-close" class="-mr-2 flex h-11 w-11 items-center justify-center" aria-label="Close menu">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 3l16 16M19 3L3 19" /></svg>
+    </button>
+  </div>
+  <nav aria-label="Mobile" class="container-wide flex flex-1 flex-col justify-center">
+    <ul class="space-y-2">
+      {
+        [{ label: 'Home', href: '/' }, ...nav, { label: 'Enquire', href: '/enquire' }].map((item, i) => (
+          <li class="menu-item" style={`--i:${i}`}>
+            <a href={item.href} class="block py-1.5 font-serif text-[2.6rem] leading-tight hover:text-brass sm:text-5xl">
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <div class="container-wide pb-10 text-sm">
+    <hr class="mb-6 border-0 border-t border-ivory/20" />
+    <a href={`mailto:${site.email}`} class="block hover:text-brass">{site.email}</a>
+    <p class="mt-1 text-ivory/75">{site.location}</p>
+  </div>
+</div>
+
+<style>
+  .menu-item {
+    opacity: 0.85;
+    transform: translateY(10px);
+    transition: opacity 0.7s var(--ease-quiet), transform 0.7s var(--ease-quiet);
+    transition-delay: calc(var(--i) * 45ms + 120ms);
+  }
+  #mobile-menu[data-open='true'] .menu-item { opacity: 1; transform: none; }
+</style>
+
+<script>
+  const header = document.getElementById('site-header')!;
+  const always = header.dataset.solid === 'always';
+  const setState = () => {
+    header.dataset.state = always || window.scrollY > 24 ? 'solid' : 'clear';
+  };
+  setState();
+  window.addEventListener('scroll', setState, { passive: true });
+
+  const menu = document.getElementById('mobile-menu')!;
+  const openBtn = document.getElementById('menu-open')!;
+  const closeBtn = document.getElementById('menu-close')!;
+  const focusables = () => Array.from(menu.querySelectorAll<HTMLElement>('a, button'));
+
+  const open = () => {
+    menu.dataset.open = 'true';
+    openBtn.setAttribute('aria-expanded', 'true');
+    document.documentElement.style.overflow = 'hidden';
+    setTimeout(() => closeBtn.focus(), 60);
+  };
+  const close = () => {
+    menu.dataset.open = 'false';
+    openBtn.setAttribute('aria-expanded', 'false');
+    document.documentElement.style.overflow = '';
+    openBtn.focus();
+  };
+  openBtn.addEventListener('click', open);
+  closeBtn.addEventListener('click', close);
+  document.addEventListener('keydown', (e) => {
+    if (menu.dataset.open !== 'true') return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab') {
+      const f = focusables();
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+</script>

@@ -1,0 +1,66 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Button from '@/components/Button.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import { services } from '@/data/site';
+import { breadcrumbs, abs } from '@/lib/schema';
+import hero from '@/assets/images/service-yacht.jpg';
+
+const list = {
+  '@type': 'ItemList',
+  itemListElement: services.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.title, url: abs(`/services/${s.slug}`) })),
+};
+---
+
+<BaseLayout
+  title="Services | Residential, Superyacht, Gym Design & Retreats"
+  description="Residential personal training, superyacht and travel coaching, private gym and wellness space design, and bespoke wellness retreats. London based, available worldwide."
+  schema={[breadcrumbs([{ name: 'Services', path: '/services' }]), list]}
+>
+  <PageHero
+    eyebrow="Services"
+    title="Coaching and design, wherever you are"
+    intro="Four services, one standard. Each is built around your household, your residences and the way you live."
+    image={hero}
+    imageAlt="A superyacht aft deck in soft morning light"
+  />
+
+  <div class="container-wide py-20 sm:py-28">
+    {
+      services.map((s, i) => (
+        <section class:list={['grid items-center gap-10 border-t border-ink/15 py-16 sm:py-24 lg:grid-cols-12 lg:gap-16', i === 0 && 'border-t-0 pt-0']} aria-labelledby={`svc-${s.slug}`}>
+          <div class:list={['reveal lg:col-span-6', i % 2 === 1 && 'lg:order-2 lg:col-start-7']}>
+            <div class="aspect-[5/4] overflow-hidden bg-stone">
+              <Picture
+                src={s.image}
+                alt={s.imageAlt}
+                widths={[480, 800, 1200]}
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                formats={['avif', 'webp']}
+                pictureAttributes={{ class: 'block h-full w-full' }}
+                class="h-full w-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+          <div class:list={['lg:col-span-5', i % 2 === 1 ? 'lg:order-1 lg:col-start-1' : 'lg:col-start-8']}>
+            <p class="eyebrow reveal text-brass-deep">{String(i + 1).padStart(2, '0')}</p>
+            <h2 id={`svc-${s.slug}`} class="reveal display-md mt-4">{s.title}</h2>
+            <p class="reveal lead mt-6 text-stone-dark">{s.short}</p>
+            <ul class="reveal mt-8 space-y-3">
+              {s.included.map((item) => (
+                <li class="flex gap-4"><span class="mt-[0.85em] h-px w-4 shrink-0 bg-brass" aria-hidden="true" />{item}</li>
+              ))}
+            </ul>
+            <div class="reveal mt-10"><Button href={`/services/${s.slug}`} variant="secondary">Explore the service<span class="sr-only">: {s.title}</span></Button></div>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <CTABanner />
+</BaseLayout>

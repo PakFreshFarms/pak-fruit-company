@@ -1,0 +1,13 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/Button.astro';
+---
+
+<BaseLayout title="Thank you" description="Your enquiry has been received. Ben will reply personally, usually within one working day." solidHeader noindex>
+  <section class="container-text flex min-h-[70svh] flex-col justify-center pt-36 pb-24 text-center">
+    <p class="eyebrow text-brass-deep">Thank you</p>
+    <h1 class="display-lg mt-5">Your enquiry has been received</h1>
+    <p class="lead mt-6 text-stone-dark">Ben will reply personally, usually within one working day. Your details are held in complete confidence.</p>
+    <div class="mt-10"><Button href="/" variant="secondary">Return home</Button></div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,73 @@
+---
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import { breadcrumbs, abs } from '@/lib/schema';
+
+const posts = (await getCollection('journal', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const [lead, ...rest] = posts;
+
+const blog = {
+  '@type': 'Blog',
+  name: 'The Walter Method Journal',
+  url: abs('/journal'),
+  blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: abs(`/journal/${p.id}`), datePublished: p.data.date.toISOString() })),
+};
+---
+
+<BaseLayout
+  title="Journal | Notes on Training, Travel & Wellness Design"
+  description="Notes from Ben Walter on superyacht gyms, training while travelling between residences, private recovery suites and wellness design."
+  schema={[breadcrumbs([{ name: 'Journal', path: '/journal' }]), blog]}
+  solidHeader
+>
+  <section class="container-wide pt-36 pb-14 sm:pt-44 sm:pb-20">
+    <p class="eyebrow text-brass-deep">Journal</p>
+    <h1 class="display-lg mt-5">Notes on training, travel and design</h1>
+  </section>
+
+  {
+    lead && (
+      <section class="container-wide border-t border-ink/15 py-14 sm:py-20" aria-label="Latest article">
+        <article class="group relative grid items-center gap-10 lg:grid-cols-12">
+          <div class="aspect-[16/10] overflow-hidden bg-stone lg:col-span-7">
+            <Picture src={lead.data.image} alt={lead.data.imageAlt} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 58vw, 100vw" formats={['avif', 'webp']} pictureAttributes={{ class: 'block h-full w-full' }} class="h-full w-full object-cover transition-transform duration-[1.6s] group-hover:scale-[1.03]" loading="eager" decoding="async" />
+          </div>
+          <div class="lg:col-span-4 lg:col-start-9">
+            <p class="eyebrow text-brass-deep">{lead.data.category} · <time datetime={lead.data.date.toISOString()}>{fmt(lead.data.date)}</time></p>
+            <h2 class="mt-4 text-4xl leading-tight sm:text-5xl">
+              <a href={`/journal/${lead.id}`} class="after:absolute after:inset-0">{lead.data.title}</a>
+            </h2>
+            <p class="mt-5 text-stone-dark">{lead.data.description}</p>
+            <p class="eyebrow mt-6">{lead.data.readingTime}</p>
+          </div>
+        </article>
+      </section>
+    )
+  }
+
+  <section class="container-wide border-t border-ink/15 py-14 pb-28 sm:py-20 sm:pb-36" aria-label="More articles">
+    <ul class="grid gap-x-10 gap-y-16 sm:grid-cols-2">
+      {
+        rest.map((p) => (
+          <li>
+            <article class="reveal group relative">
+              <div class="aspect-[16/10] overflow-hidden bg-stone">
+                <Picture src={p.data.image} alt={p.data.imageAlt} widths={[400, 700, 1000]} sizes="(min-width: 640px) 50vw, 100vw" formats={['avif', 'webp']} pictureAttributes={{ class: 'block h-full w-full' }} class="h-full w-full object-cover transition-transform duration-[1.6s] group-hover:scale-[1.03]" loading="lazy" decoding="async" />
+              </div>
+              <p class="eyebrow mt-6 text-brass-deep">{p.data.category} · <time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time></p>
+              <h2 class="mt-3 text-3xl leading-tight">
+                <a href={`/journal/${p.id}`} class="after:absolute after:inset-0">{p.data.title}</a>
+              </h2>
+              <p class="mt-3 text-stone-dark">{p.data.description}</p>
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <CTABanner />
+</BaseLayout>

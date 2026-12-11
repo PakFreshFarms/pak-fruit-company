@@ -1,0 +1,39 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Variant = 'primary' | 'secondary' | 'light' | 'outline-light' | 'header' | 'text';
+interface Props extends HTMLAttributes<'a'> {
+  href?: string;
+  variant?: Variant;
+  size?: 'sm' | 'md';
+  type?: 'button' | 'submit';
+}
+
+const { href, variant = 'primary', size = 'md', type = 'button', class: cls, ...rest } = Astro.props;
+
+const base =
+  'eyebrow inline-flex items-center justify-center gap-3 text-center transition-colors duration-500 ease-[var(--ease-quiet)] disabled:opacity-60';
+const sizes = { sm: 'h-10 px-5 text-[0.7rem] whitespace-nowrap', md: 'min-h-13 px-8 py-3' };
+const variants: Record<Variant, string> = {
+  primary: 'bg-ink text-ivory hover:bg-brass-deep',
+  secondary: 'border border-ink/70 text-ink hover:bg-ink hover:text-ivory',
+  light: 'bg-ivory text-ink hover:bg-brass hover:text-ink',
+  'outline-light': 'border border-ivory/80 text-ivory hover:bg-ivory hover:text-ink',
+  header:
+    'border border-current hover:bg-ivory hover:text-ink group-data-[state=solid]/header:bg-ink group-data-[state=solid]/header:text-ivory group-data-[state=solid]/header:border-ink group-data-[state=solid]/header:hover:bg-brass-deep group-data-[state=solid]/header:hover:border-brass-deep',
+  text: 'min-h-0! px-0! pt-0! pb-1! text-ink border-b border-ink/40 hover:border-ink',
+};
+const classes = [base, sizes[size], variants[variant], cls];
+---
+
+{
+  href ? (
+    <a href={href} class:list={classes} {...rest}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class:list={classes} {...(rest as HTMLAttributes<'button'>)}>
+      <slot />
+    </button>
+  )
+}

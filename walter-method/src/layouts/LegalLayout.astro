@@ -1,0 +1,20 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { breadcrumbs } from '@/lib/schema';
+interface Props { frontmatter: { title: string; description: string; updated: string; path: string } }
+const { title, description, updated, path } = Astro.props.frontmatter;
+---
+
+<BaseLayout title={title} description={description} solidHeader schema={[breadcrumbs([{ name: title, path }])]}>
+  <article class="container-text pt-36 pb-28 sm:pt-44">
+    <p class="eyebrow text-brass-deep">Legal</p>
+    <h1 class="display-lg mt-5">{title}</h1>
+    <p class="mt-5 text-stone-dark">Last updated {updated}</p>
+    <div class="mt-6 border-l-2 border-brass-deep bg-mist p-5 text-[0.95rem] text-stone-dark">
+      PLACEHOLDER NOTICE: this is a template. Please have it reviewed by a qualified adviser before launch and complete the details marked in brackets.
+    </div>
+    <div class="prose-walter mt-12">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
