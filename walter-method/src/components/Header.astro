@@ -1,0 +1,118 @@
+---
+import Logo from './Logo.astro';
+import { nav, site, services } from '@/data/site';
+interface Props { solid?: boolean }
+const { solid = false } = Astro.props;
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+---
+<header
+  id="site-header"
+  data-state={solid ? 'solid' : 'transparent'}
+  data-always-solid={solid ? 'true' : undefined}
+  class="group/header fixed inset-x-0 top-0 z-50 text-ivory transition-[background-color,color,border-color,box-shadow] duration-500 data-[state=solid]:border-b data-[state=solid]:border-hairline data-[state=solid]:bg-ivory/95 data-[state=solid]:text-ink data-[state=solid]:backdrop-blur-md"
+>
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[70] focus:bg-ink focus:px-4 focus:py-2 focus:text-ivory">Skip to content</a>
+  <div class="container-luxe flex h-20 items-center justify-between gap-6">
+    <a href="/" class="relative z-[60]" aria-label="The Walter Method, home"><Logo /></a>
+
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-9">
+        {nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={['eyebrow relative py-2 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:scale-x-100', isActive(item.href) && 'after:scale-x-100']}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="relative z-[60] flex items-center gap-3">
+      <a
+        href="/enquire/"
+        data-enquire-btn
+        class="eyebrow inline-flex min-h-11 items-center border border-current px-4 transition-colors duration-500 hover:bg-ivory hover:text-ink group-data-[state=solid]/header:border-ink group-data-[state=solid]/header:bg-ink group-data-[state=solid]/header:text-ivory group-data-[state=solid]/header:hover:bg-brass-deep sm:px-6"
+      >Enquire</a>
+      <button
+        type="button"
+        class="flex h-11 w-11 items-center justify-center lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-toggle
+      >
+        <span class="sr-only" data-menu-label>Open menu</span>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true" data-icon-open><path d="M3 8h18M3 16h18"/></svg>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true" data-icon-close class="hidden"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="invisible fixed inset-0 z-[55] flex flex-col overflow-y-auto bg-ink text-ivory opacity-0 transition-[opacity,visibility] duration-500 lg:hidden"
+    data-menu
+    aria-label="Menu"
+    role="dialog"
+    aria-modal="true"
+  >
+    <nav aria-label="Mobile" class="container-luxe flex flex-1 flex-col pt-28 pb-10">
+      <ul class="space-y-1">
+        <li><a href="/" class="block py-2 font-serif text-4xl">Home</a></li>
+        {nav.map((item) => (
+          <li><a href={item.href} class="block py-2 font-serif text-4xl" aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+        <li><a href="/enquire/" class="block py-2 font-serif text-4xl text-brass">Enquire</a></li>
+      </ul>
+      <div class="mt-10 border-t border-white/15 pt-8">
+        <p class="eyebrow mb-4 text-stone-light">Services</p>
+        <ul class="space-y-2">
+          {services.map((s) => <li><a href={`/services/${s.slug}/`} class="text-ivory/90 hover:text-brass">{s.title}</a></li>)}
+        </ul>
+      </div>
+      <div class="mt-auto pt-10 text-sm text-stone-light">
+        <a href={`mailto:${site.email}`} class="block text-ivory">{site.email}</a>
+        <p class="mt-2">{site.location}</p>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header')!;
+  const alwaysSolid = header.dataset.alwaysSolid === 'true';
+  const toggle = header.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+  const menu = header.querySelector<HTMLElement>('[data-menu]')!;
+  const label = header.querySelector<HTMLElement>('[data-menu-label]')!;
+  let open = false;
+
+  const setState = () => {
+    if (open) { header.dataset.state = 'transparent'; return; }
+    header.dataset.state = alwaysSolid || window.scrollY > 40 ? 'solid' : 'transparent';
+  };
+  setState();
+  window.addEventListener('scroll', setState, { passive: true });
+
+  const setOpen = (value: boolean) => {
+    open = value;
+    toggle.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? 'Close menu' : 'Open menu';
+    header.querySelector('[data-icon-open]')!.classList.toggle('hidden', open);
+    header.querySelector('[data-icon-close]')!.classList.toggle('hidden', !open);
+    menu.classList.toggle('invisible', !open);
+    menu.classList.toggle('opacity-0', !open);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    setState();
+    if (open) menu.querySelector<HTMLElement>('a')?.focus();
+  };
+  toggle.addEventListener('click', () => setOpen(!open));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && open) { setOpen(false); toggle.focus(); }
+  });
+  menu.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) setOpen(false);
+  });
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches && open) setOpen(false); });
+</script>

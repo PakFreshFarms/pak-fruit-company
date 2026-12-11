@@ -1,0 +1,48 @@
+---
+import LegalLayout from '@/layouts/LegalLayout.astro';
+import { site } from '@/data/site';
+---
+<LegalLayout title="Privacy Policy | The Walter Method" description="How The Walter Method collects, uses and protects your personal data under UK GDPR and the Data Protection Act 2018." heading="Privacy Policy" updated="11 December 2026">
+  <p>The Walter Method ("we", "us", "our") respects your privacy. This policy explains how we collect, use and protect your personal data when you visit this website or contact us, in line with the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018.</p>
+
+  <h2>1. Who we are</h2>
+  <p>The data controller is The Walter Method, operated by Ben Walter, based in London, United Kingdom. <strong>[PLACEHOLDER: add legal entity name, registered address and, if applicable, ICO registration number.]</strong></p>
+  <p>You can contact us about privacy at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+  <h2>2. Data we collect</h2>
+  <ul>
+    <li><strong>Enquiry details</strong> you provide through our form, email, WhatsApp or booking link: name, email address, phone number, location or vessel, service of interest, timeframe, household size, how you heard about us and your message.</li>
+    <li><strong>Client information</strong> if you become a client, which may include health, fitness and lifestyle information needed to deliver a safe programme. Health data is special category data and is only collected with your explicit consent.</li>
+    <li><strong>Technical data</strong> such as anonymised usage statistics, if analytics is enabled. We do not use advertising cookies.</li>
+  </ul>
+
+  <h2>3. How we use your data and our lawful basis</h2>
+  <ul>
+    <li>To respond to your enquiry and arrange a consultation: <em>legitimate interests</em> and, where you request it, steps prior to entering a contract.</li>
+    <li>To deliver coaching, design or retreat services: <em>performance of a contract</em>.</li>
+    <li>To process health information for your programme: <em>explicit consent</em>.</li>
+    <li>To meet legal, tax and accounting obligations: <em>legal obligation</em>.</li>
+    <li>To understand how the website is used and improve it: <em>legitimate interests</em> or <em>consent</em> where required.</li>
+  </ul>
+  <p>We never sell your data, and we never share client identities or details for marketing purposes.</p>
+
+  <h2>4. Who we share data with</h2>
+  <p>We use a small number of trusted processors to run this website and our business, including our website host and form provider (Netlify, Inc.), email provider, booking tool and, if enabled, a privacy-focused analytics provider. <strong>[PLACEHOLDER: confirm the providers used.]</strong> Some providers may process data outside the UK. Where they do, we rely on appropriate safeguards such as the UK International Data Transfer Agreement or adequacy regulations.</p>
+  <p>Where we work with your family office, private office, captain or management company at your request, we share only what is necessary to arrange and deliver services.</p>
+
+  <h2>5. How long we keep data</h2>
+  <p>Enquiries that do not lead to an engagement are deleted within 12 months. Client records are kept for the duration of the engagement and up to 6 years afterwards for legal and accounting purposes, unless you ask us to delete them sooner where we are able to.</p>
+
+  <h2>6. Confidentiality and security</h2>
+  <p>Discretion is central to our work. We use appropriate technical and organisational measures to protect your data, limit access to those who need it, and are happy to sign a non-disclosure agreement.</p>
+
+  <h2>7. Your rights</h2>
+  <p>Under UK GDPR you have the right to access your data, to have it corrected or erased, to restrict or object to processing, to data portability, and to withdraw consent at any time. To exercise any of these rights, email <a href={`mailto:${site.email}`}>{site.email}</a>. We will respond within one month.</p>
+  <p>If you are unhappy with how we have handled your data, you can complain to the Information Commissioner's Office (ICO) at <a href="https://ico.org.uk/" target="_blank" rel="noopener">ico.org.uk</a> or on 0303 123 1113.</p>
+
+  <h2>8. Cookies</h2>
+  <p>This website does not use advertising or tracking cookies by default. If analytics is enabled we prefer cookie-free, privacy-focused tools. If we introduce cookies that require consent, we will ask for it first and update this policy.</p>
+
+  <h2>9. Changes to this policy</h2>
+  <p>We may update this policy from time to time. The latest version will always be available on this page.</p>
+</LegalLayout>

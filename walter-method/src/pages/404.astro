@@ -1,0 +1,21 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/Button.astro';
+import { services } from '@/data/site';
+---
+<BaseLayout title="Page not found | The Walter Method" description="The page you were looking for could not be found." solidHeader noindex>
+  <section class="flex min-h-[85svh] items-center pt-32 pb-24">
+    <div class="container-luxe max-w-3xl text-center">
+      <p class="font-serif text-[7rem] leading-none text-brass-deep sm:text-[10rem]" aria-hidden="true">404</p>
+      <h1 class="mt-4 text-4xl sm:text-6xl">This page has set sail</h1>
+      <p class="mx-auto mt-6 max-w-xl text-lg text-stone">The page you were looking for has moved or no longer exists. Perhaps one of these will help.</p>
+      <div class="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
+        <Button href="/" arrow>Return home</Button>
+        <Button href="/enquire/" variant="outline">Enquire</Button>
+      </div>
+      <ul class="mt-14 flex flex-wrap justify-center gap-x-8 gap-y-3 border-t hairline pt-8 text-stone">
+        {services.map((s) => <li><a href={`/services/${s.slug}/`} class="underline decoration-brass underline-offset-4 hover:text-ink">{s.shortTitle}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

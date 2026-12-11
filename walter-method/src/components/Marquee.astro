@@ -1,0 +1,15 @@
+---
+import { marqueeKeywords } from '@/data/site';
+const items = [...marqueeKeywords, ...marqueeKeywords];
+---
+<div class="marquee overflow-hidden border-y hairline bg-ivory py-6" role="region" aria-label="Areas of expertise">
+  <ul class="sr-only">{marqueeKeywords.map((k) => <li>{k}</li>)}</ul>
+  <div class="marquee-track flex w-max items-center" aria-hidden="true">
+    {items.map((k) => (
+      <span class="flex items-center whitespace-nowrap font-serif text-2xl text-ink italic sm:text-3xl">
+        <span class="px-8">{k}</span>
+        <span class="h-1.5 w-1.5 rotate-45 bg-brass"></span>
+      </span>
+    ))}
+  </div>
+</div>

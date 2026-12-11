@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /enquire/thank-you/
+
+Sitemap: https://thewaltermethod.co.uk/sitemap-index.xml

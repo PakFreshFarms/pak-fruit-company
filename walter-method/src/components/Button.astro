@@ -1,0 +1,34 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'solid' | 'outline' | 'light' | 'outline-light' | 'text';
+  size?: 'sm' | 'md';
+  type?: 'button' | 'submit';
+  class?: string;
+  external?: boolean;
+  arrow?: boolean;
+  [key: string]: unknown;
+}
+const { href, variant = 'solid', size = 'md', type = 'button', class: cls = '', external = false, arrow = false, ...rest } = Astro.props;
+const base = 'group inline-flex items-center justify-center gap-3 font-sans font-medium uppercase tracking-[0.18em] transition-colors duration-500 ease-[var(--ease-luxe)] focus-visible:outline-2';
+const sizes = { sm: 'min-h-11 px-5 text-[0.7rem]', md: 'min-h-13 px-8 text-[0.74rem]' };
+const variants = {
+  solid: 'bg-ink text-ivory hover:bg-brass-deep',
+  outline: 'border border-ink text-ink hover:bg-ink hover:text-ivory',
+  light: 'bg-ivory text-ink hover:bg-brass hover:text-ink',
+  'outline-light': 'border border-ivory/70 text-ivory hover:bg-ivory hover:text-ink',
+  text: 'px-0! min-h-0! text-ink underline decoration-brass underline-offset-8 hover:decoration-ink',
+};
+const classes = `${base} ${sizes[size]} ${variants[variant]} ${cls}`;
+---
+{href ? (
+  <a href={href} class={classes} {...(external ? { target: '_blank', rel: 'noopener' } : {})} {...rest}>
+    <slot />
+    {arrow && <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" class="transition-transform duration-500 group-hover:translate-x-1"><path d="M4 12h15M14 7l5 5-5 5"/></svg>}
+  </a>
+) : (
+  <button type={type} class={classes} {...rest}>
+    <slot />
+    {arrow && <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M4 12h15M14 7l5 5-5 5"/></svg>}
+  </button>
+)}

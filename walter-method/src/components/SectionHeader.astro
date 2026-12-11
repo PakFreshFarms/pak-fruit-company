@@ -1,0 +1,23 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  align?: 'left' | 'center';
+  tone?: 'light' | 'dark';
+  as?: 'h1' | 'h2';
+  class?: string;
+  id?: string;
+}
+const { eyebrow, title, intro, align = 'left', tone = 'light', as: Tag = 'h2', class: cls = '', id } = Astro.props;
+const dark = tone === 'dark';
+---
+<div class:list={['max-w-3xl', align === 'center' && 'mx-auto text-center', cls]} data-reveal>
+  {eyebrow && (
+    <p class:list={['eyebrow mb-5 flex items-center gap-4', align === 'center' && 'justify-center', dark ? 'text-brass' : 'text-brass-deep']}>
+      <span class="inline-block h-px w-8 bg-current" aria-hidden="true"></span>{eyebrow}
+    </p>
+  )}
+  <Tag id={id} class:list={['text-4xl sm:text-5xl lg:text-[3.6rem]', dark ? 'text-ivory' : 'text-ink']} set:html={title} />
+  {intro && <p class:list={['mt-6 text-lg', dark ? 'text-stone-light' : 'text-stone']}>{intro}</p>}
+</div>

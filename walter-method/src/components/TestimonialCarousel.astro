@@ -1,0 +1,63 @@
+---
+import { testimonials } from '@/data/site';
+interface Props { tone?: 'light' | 'dark' }
+const { tone = 'dark' } = Astro.props;
+const dark = tone === 'dark';
+---
+<div class="testimonial-carousel relative" data-carousel>
+  <div
+    class="flex snap-x snap-mandatory gap-8 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    data-carousel-track
+    tabindex="0"
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="Client testimonials"
+  >
+    {testimonials.map((t, i) => (
+      <div
+        class="w-full shrink-0 snap-center"
+        role="group"
+        aria-roledescription="slide"
+        aria-label={`${i + 1} of ${testimonials.length}`}
+        data-slide
+      ><figure>
+        <span class:list={['block font-serif text-7xl leading-none', dark ? 'text-brass' : 'text-brass-deep']} aria-hidden="true">&ldquo;</span>
+        <blockquote class:list={['max-w-4xl font-serif text-[1.7rem] leading-[1.35] sm:text-4xl', dark ? 'text-ivory' : 'text-ink']}>
+          <p>{t.quote}</p>
+        </blockquote>
+        <figcaption class:list={['eyebrow mt-8', dark ? 'text-stone-light' : 'text-stone']}>
+          {t.author} <span class={dark ? 'text-brass' : 'text-brass-deep'}>·</span> {t.location}
+        </figcaption>
+      </figure></div>
+    ))}
+  </div>
+  {testimonials.length > 1 && (
+    <div class="mt-10 flex items-center gap-6">
+      <button type="button" data-prev class:list={['flex h-12 w-12 items-center justify-center rounded-full border transition-colors', dark ? 'border-white/30 text-ivory hover:bg-ivory hover:text-ink' : 'border-ink/30 text-ink hover:bg-ink hover:text-ivory']} aria-label="Previous testimonial">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <button type="button" data-next class:list={['flex h-12 w-12 items-center justify-center rounded-full border transition-colors', dark ? 'border-white/30 text-ivory hover:bg-ivory hover:text-ink' : 'border-ink/30 text-ink hover:bg-ink hover:text-ivory']} aria-label="Next testimonial">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+      <p class:list={['eyebrow', dark ? 'text-stone-light' : 'text-stone']} aria-live="polite" data-status>1 / {testimonials.length}</p>
+    </div>
+  )}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-carousel-track]')!;
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-slide]'));
+    const status = root.querySelector<HTMLElement>('[data-status]');
+    const current = () => Math.round(track.scrollLeft / (track.clientWidth + 32));
+    const go = (i: number) => {
+      const n = (i + slides.length) % slides.length;
+      track.scrollTo({ left: n * (track.clientWidth + 32) });
+    };
+    root.querySelector('[data-prev]')?.addEventListener('click', () => go(current() - 1));
+    root.querySelector('[data-next]')?.addEventListener('click', () => go(current() + 1));
+    track.addEventListener('scroll', () => {
+      if (status) status.textContent = `${Math.min(current() + 1, slides.length)} / ${slides.length}`;
+    }, { passive: true });
+  });
+</script>

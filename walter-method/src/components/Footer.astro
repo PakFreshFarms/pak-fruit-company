@@ -1,0 +1,50 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav, services, site } from '@/data/site';
+const year = new Date().getFullYear();
+---
+<footer class="bg-ink text-ivory">
+  <div class="container-luxe grid gap-14 py-20 sm:grid-cols-2 lg:grid-cols-12 lg:py-24">
+    <div class="lg:col-span-4">
+      <a href="/" aria-label="The Walter Method, home"><Logo /></a>
+      <p class="mt-6 max-w-sm text-stone-light">Discreet, bespoke wellness for private clients, family offices and superyacht owners.</p>
+      <ul class="mt-8 flex gap-3" aria-label="Social media">
+        <li><a href={site.social.linkedin} target="_blank" rel="noopener" class="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 transition-colors hover:border-brass hover:text-brass" aria-label="LinkedIn (opens in a new tab)"><Icon name="linkedin" size={20} /></a></li>
+        <li><a href={site.social.instagram} target="_blank" rel="noopener" class="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 transition-colors hover:border-brass hover:text-brass" aria-label="Instagram (opens in a new tab)"><Icon name="instagram" size={20} /></a></li>
+        <li><a href={`mailto:${site.email}`} class="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 transition-colors hover:border-brass hover:text-brass" aria-label="Email Ben"><Icon name="mail" size={20} /></a></li>
+      </ul>
+    </div>
+    <nav aria-label="Footer" class="lg:col-span-2">
+      <h2 class="eyebrow mb-5 text-brass">Explore</h2>
+      <ul class="space-y-3 text-stone-light">
+        <li><a href="/" class="hover:text-ivory">Home</a></li>
+        {nav.map((n) => <li><a href={n.href} class="hover:text-ivory">{n.label}</a></li>)}
+        <li><a href="/enquire/" class="hover:text-ivory">Enquire</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Services" class="lg:col-span-3">
+      <h2 class="eyebrow mb-5 text-brass">Services</h2>
+      <ul class="space-y-3 text-stone-light">
+        {services.map((s) => <li><a href={`/services/${s.slug}/`} class="hover:text-ivory">{s.title}</a></li>)}
+      </ul>
+    </nav>
+    <div class="lg:col-span-3">
+      <h2 class="eyebrow mb-5 text-brass">Contact</h2>
+      <address class="space-y-3 not-italic text-stone-light">
+        <a href={`mailto:${site.email}`} class="block break-words text-ivory hover:text-brass">{site.email}</a>
+        <p>{site.location}</p>
+      </address>
+      <a href="/enquire/" class="eyebrow mt-7 inline-flex min-h-11 items-center border border-ivory/60 px-6 transition-colors hover:bg-ivory hover:text-ink">Make an enquiry</a>
+    </div>
+  </div>
+  <div class="border-t border-white/15">
+    <div class="container-luxe flex flex-col gap-4 py-7 text-sm text-stone-light sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; {year} The Walter Method. All rights reserved.</p>
+      <ul class="flex gap-6">
+        <li><a href="/privacy-policy/" class="hover:text-ivory">Privacy Policy</a></li>
+        <li><a href="/terms/" class="hover:text-ivory">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

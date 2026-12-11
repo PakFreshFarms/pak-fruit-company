@@ -1,0 +1,31 @@
+---
+import LegalLayout from '@/layouts/LegalLayout.astro';
+import { site } from '@/data/site';
+---
+<LegalLayout title="Terms of Use | The Walter Method" description="Terms of use for The Walter Method website." heading="Terms of Use" updated="11 December 2026">
+  <p>These terms govern your use of this website, operated by The Walter Method, based in London, United Kingdom. <strong>[PLACEHOLDER: add legal entity name and registered address.]</strong> By using the website you accept these terms.</p>
+
+  <h2>1. Information only</h2>
+  <p>Content on this website, including journal articles, is general information and not medical advice. Always consult a qualified medical professional before starting a new exercise or nutrition programme, particularly if you have a health condition or injury.</p>
+
+  <h2>2. Services</h2>
+  <p>Services are provided under a separate written agreement agreed with each client. Nothing on this website constitutes an offer capable of acceptance. Descriptions of services, sample itineraries and portfolio projects are illustrative.</p>
+
+  <h2>3. Intellectual property</h2>
+  <p>All content on this website, including text, design and the name and identity of The Walter Method, belongs to us or our licensors. You may view and share pages for personal, non-commercial use, but may not reproduce them otherwise without written permission.</p>
+
+  <h2>4. Links to other websites</h2>
+  <p>We may link to third-party websites such as social media and booking tools. We are not responsible for their content or privacy practices.</p>
+
+  <h2>5. Liability</h2>
+  <p>We take care to keep this website accurate and available, but we do not guarantee that it will always be error-free or uninterrupted. To the extent permitted by law, we are not liable for any loss arising from use of the website. Nothing in these terms limits liability that cannot be limited under English law.</p>
+
+  <h2>6. Privacy</h2>
+  <p>Our use of personal data is explained in our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+
+  <h2>7. Governing law</h2>
+  <p>These terms are governed by the laws of England and Wales, and the courts of England and Wales have exclusive jurisdiction.</p>
+
+  <h2>8. Contact</h2>
+  <p>Questions about these terms can be sent to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+</LegalLayout>

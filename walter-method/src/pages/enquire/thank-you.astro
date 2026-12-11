@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/Button.astro';
+---
+<BaseLayout title="Thank you | The Walter Method" description="Your enquiry has been received." solidHeader noindex>
+  <section class="flex min-h-[80svh] items-center pt-32 pb-24">
+    <div class="container-luxe max-w-3xl text-center">
+      <p class="eyebrow text-brass-deep">Enquiry received</p>
+      <h1 class="mt-5 text-5xl sm:text-7xl">Thank you</h1>
+      <p class="mt-6 text-lg text-stone">Your enquiry has been received and will be read personally by Ben. You can expect a reply within two working days, in complete confidence.</p>
+      <div class="mt-10"><Button href="/" variant="outline">Return home</Button></div>
+    </div>
+  </section>
+  <script is:inline>window.twmTrack && window.twmTrack('enquiry_submitted', { method: 'no-js' });</script>
+</BaseLayout>

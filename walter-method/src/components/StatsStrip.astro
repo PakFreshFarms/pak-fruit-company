@@ -1,0 +1,13 @@
+---
+import { stats } from '@/data/site';
+---
+<section aria-label="At a glance" class="border-b hairline">
+  <dl class="container-luxe grid grid-cols-1 divide-y hairline sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+    {stats.map((s) => (
+      <div class="flex flex-col items-center py-10 text-center sm:py-14" data-reveal>
+        <dt class="eyebrow order-2 mt-3 text-stone">{s.label}</dt>
+        <dd class="order-1 font-serif text-5xl text-ink sm:text-6xl">{s.value}</dd>
+      </div>
+    ))}
+  </dl>
+</section>

@@ -1,0 +1,35 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import ServiceCard from '@/components/ServiceCard.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import Marquee from '@/components/Marquee.astro';
+import { services } from '@/data/site';
+import { breadcrumbSchema, serviceSchema } from '@/data/schema';
+import deck from '@/images/yacht-deck.jpg';
+---
+<BaseLayout
+  title="Services: Residential, Superyacht, Gym Design & Retreats | The Walter Method"
+  description="Residential and retained coaching, superyacht and travel training, private gym and wellness space design, and luxury active retreats. Discreet, bespoke and global."
+  schema={[...services.map(serviceSchema), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }])]}
+>
+  <PageHero
+    eyebrow="Services"
+    title="Bespoke, in every sense"
+    intro="Four ways of working with Ben. Each can stand alone or combine into a single, continuous approach to your wellbeing."
+    image={deck}
+    imageAlt="The aft deck of a superyacht looking out to sea"
+    size="medium"
+  />
+  <Marquee />
+  <section class="py-24 sm:py-32" aria-labelledby="services-title">
+    <div class="container-luxe">
+      <SectionHeader eyebrow="What Ben offers" id="services-title" title="Choose where to begin" intro="Not sure which is right for you? Begin with a private conversation and we will shape it together." class="mb-14" />
+      <div class="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+        {services.map((s, i) => <ServiceCard service={s} index={i} />)}
+      </div>
+    </div>
+  </section>
+  <CTABanner title="Not sure where to start?" text="Tell us a little about your situation and Ben will suggest the right approach, in confidence." />
+</BaseLayout>

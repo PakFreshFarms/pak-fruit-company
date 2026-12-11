@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import EnquiryForm from '@/components/EnquiryForm.astro';
+import Icon from '@/components/Icon.astro';
+import Button from '@/components/Button.astro';
+import { site } from '@/data/site';
+import { breadcrumbSchema } from '@/data/schema';
+---
+<BaseLayout
+  title="Enquire | Private, Confidential Enquiries | The Walter Method"
+  description="Make a private enquiry about residential coaching, superyacht training, private gym design or wellness retreats. All enquiries are handled personally and in complete confidence."
+  schema={[{ '@type': 'ContactPage', name: 'Enquire', url: `${site.url}/enquire/` }, breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Enquire', path: '/enquire/' }])]}
+  solidHeader
+>
+  <section class="pt-32 pb-24 sm:pt-40 sm:pb-32">
+    <div class="container-luxe grid gap-16 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="eyebrow mb-6 flex items-center gap-4 text-brass-deep"><span class="inline-block h-px w-8 bg-current" aria-hidden="true"></span>Enquire</p>
+        <h1 class="text-5xl sm:text-7xl">Begin the conversation</h1>
+        <p class="mt-6 text-lg text-stone">All enquiries are handled personally and in complete confidence.</p>
+
+        <div class="mt-10 border-t hairline pt-8">
+          <Button href={site.calendly} variant="outline" external arrow data-track="calendly_click">Book a discovery call</Button>
+          <ul class="mt-10 space-y-5">
+            <li class="flex items-center gap-4"><Icon name="mail" size={22} class="text-brass-deep" /><a href={`mailto:${site.email}`} class="break-all underline decoration-brass underline-offset-4">{site.email}</a></li>
+            <li class="flex items-center gap-4"><Icon name="linkedin" size={22} class="text-brass-deep" /><a href={site.social.linkedin} target="_blank" rel="noopener" class="underline decoration-brass underline-offset-4">LinkedIn</a></li>
+            <li class="flex items-center gap-4"><Icon name="instagram" size={22} class="text-brass-deep" /><a href={site.social.instagram} target="_blank" rel="noopener" class="underline decoration-brass underline-offset-4">Instagram</a></li>
+            <li class="flex items-center gap-4"><Icon name="pin" size={22} class="text-brass-deep" /><span>{site.location}</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="lg:col-span-7 lg:col-start-6">
+        <EnquiryForm />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

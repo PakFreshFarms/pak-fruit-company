@@ -1,0 +1,141 @@
+@import 'tailwindcss';
+
+/* ---------- Self-hosted fonts (latin subset only) ---------- */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-latin-400-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/dm-sans-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/dm-sans-latin-500-normal.woff2') format('woff2');
+}
+
+@theme {
+  --color-ivory: #f4f2ed;
+  --color-ivory-deep: #ebe7df;
+  --color-ink: #111111;
+  --color-ink-soft: #1c1b19;
+  --color-stone: #4d4842; /* body copy on ivory: 8:1, AA even mid-fade */
+  --color-stone-light: #c9c3b8; /* body copy on ink: 10:1 */
+  --color-hairline: #d6d0c4;
+  --color-brass: #a88b5a; /* decorative, and text on dark backgrounds */
+  --color-brass-deep: #5e4b2a; /* brass text on light backgrounds: 7.6:1 */
+
+  --font-serif: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-ivory text-ink font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif font-normal;
+    font-variant-numeric: lining-nums;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-brass); color: var(--color-ivory); }
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 3px;
+  }
+  img { height: auto; }
+}
+
+@layer components {
+  .container-luxe {
+    @apply mx-auto w-full max-w-[1320px] px-6 sm:px-10 lg:px-14;
+  }
+  .eyebrow {
+    @apply font-sans text-[0.72rem] font-medium uppercase tracking-[0.24em];
+  }
+  .hairline { @apply border-hairline divide-hairline; }
+  .font-serif { font-variant-numeric: lining-nums; }
+  .prose-luxe {
+    @apply text-stone;
+    font-size: 1.0625rem;
+  }
+  .prose-luxe h2 { @apply mt-14 mb-5 text-3xl text-ink sm:text-4xl; }
+  .prose-luxe h3 { @apply mt-10 mb-3 text-2xl text-ink; }
+  .prose-luxe p { @apply mb-6; }
+  .prose-luxe ul { @apply mb-6 list-none space-y-2 pl-0; }
+  .prose-luxe ul li { @apply relative pl-6; }
+  .prose-luxe ul li::before {
+    content: '';
+    @apply absolute left-0 top-[0.8em] h-px w-3 bg-brass;
+  }
+  .prose-luxe ol { @apply mb-6 list-decimal space-y-2 pl-6; }
+  .prose-luxe a { @apply text-ink underline decoration-brass underline-offset-4 hover:decoration-ink; }
+  .prose-luxe strong { @apply font-medium text-ink; }
+  .prose-luxe blockquote { @apply my-10 border-l border-brass pl-6 font-serif text-2xl italic text-ink; }
+}
+
+/* ---------- Motion (subtle, never hides content) ---------- */
+.js [data-reveal] {
+  opacity: 0.85;
+  transform: translateY(14px);
+  transition: opacity 1s var(--ease-luxe), transform 1s var(--ease-luxe);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.marquee-track {
+  animation: marquee 60s linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+[data-parallax] { will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .marquee-track { animation: none; }
+  [data-parallax] { transform: none !important; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

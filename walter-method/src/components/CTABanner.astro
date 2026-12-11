@@ -1,0 +1,28 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Button from './Button.astro';
+import { heroSuperyacht, site } from '@/data/site';
+interface Props { title?: string; text?: string; image?: ImageMetadata; primaryLabel?: string; primaryHref?: string }
+const {
+  title = 'Begin the conversation',
+  text = 'All enquiries are handled personally and in complete confidence.',
+  image = heroSuperyacht,
+  primaryLabel = 'Enquire',
+  primaryHref = '/enquire/',
+} = Astro.props;
+---
+<section class="relative isolate overflow-hidden bg-ink text-ivory" aria-labelledby="cta-title">
+  <div class="absolute inset-0 -z-10 opacity-45" aria-hidden="true">
+    <Picture src={image} alt="" widths={[640, 1280, 1920]} sizes="100vw" formats={['avif', 'webp']} class="absolute inset-x-0 -top-[8%] h-[116%] w-full object-cover" data-parallax="0.12" />
+  </div>
+  <div class="container-luxe py-28 text-center sm:py-36" data-reveal>
+    <p class="eyebrow mb-6 text-brass">Private enquiries</p>
+    <h2 id="cta-title" class="mx-auto max-w-3xl text-4xl sm:text-6xl">{title}</h2>
+    <p class="mx-auto mt-6 max-w-xl text-lg text-ivory/90">{text}</p>
+    <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <Button href={primaryHref} variant="light" arrow>{primaryLabel}</Button>
+      <Button href={site.calendly} variant="outline-light" external data-track="calendly_click">Book a discovery call</Button>
+    </div>
+  </div>
+</section>

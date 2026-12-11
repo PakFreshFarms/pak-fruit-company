@@ -1,0 +1,155 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import ProcessSteps from '@/components/ProcessSteps.astro';
+import ServiceCard from '@/components/ServiceCard.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import Button from '@/components/Button.astro';
+import Icon from '@/components/Icon.astro';
+import { services, portfolio, itineraries, type Service } from '@/data/site';
+import { serviceSchema, faqSchema, breadcrumbSchema } from '@/data/schema';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+interface Props { service: Service }
+const { service } = Astro.props;
+const others = services.filter((s) => s.slug !== service.slug);
+const og = await getImage({ src: service.image, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const isDesign = service.slug === 'wellness-space-design';
+const isRetreats = service.slug === 'wellness-retreats';
+---
+<BaseLayout
+  title={service.metaTitle}
+  description={service.metaDescription}
+  ogImage={og.src}
+  schema={[
+    serviceSchema(service),
+    faqSchema(service.faqs),
+    breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }, { name: service.title, path: `/services/${service.slug}/` }]),
+  ]}
+>
+  <PageHero eyebrow={service.eyebrow} title={service.title} intro={service.summary} image={service.image} imageAlt={service.imageAlt}>
+    <div class="mt-10"><Button href={`/enquire/?service=${encodeURIComponent(service.title)}`} variant="light" arrow>Enquire about this service</Button></div>
+  </PageHero>
+
+  <nav aria-label="Breadcrumb" class="border-b hairline">
+    <ol class="container-luxe flex flex-wrap items-center gap-2 py-4 text-sm text-stone">
+      <li><a href="/" class="hover:text-ink">Home</a></li><li aria-hidden="true">/</li>
+      <li><a href="/services/" class="hover:text-ink">Services</a></li><li aria-hidden="true">/</li>
+      <li aria-current="page" class="text-ink">{service.shortTitle}</li>
+    </ol>
+  </nav>
+
+  <section class="py-24 sm:py-28" aria-labelledby="who-title">
+    <div class="container-luxe grid gap-14 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <SectionHeader eyebrow="Overview" id="who-title" title="Who it's for" />
+        <p class="mt-8 text-lg text-stone" data-reveal>{service.intro}</p>
+      </div>
+      <ul class="divide-y hairline border-y hairline lg:col-span-6 lg:col-start-7" data-reveal>
+        {service.whoFor.map((w) => (
+          <li class="flex gap-5 py-6 text-lg"><span class="mt-[0.85em] h-px w-6 shrink-0 bg-brass" aria-hidden="true"></span><span>{w}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-ivory-deep py-24 sm:py-28" aria-labelledby="included-title">
+    <div class="container-luxe">
+      <SectionHeader eyebrow="The service" id="included-title" title="What's included" class="mb-14" />
+      <ul class="grid gap-px bg-hairline sm:grid-cols-2 lg:grid-cols-3" data-reveal>
+        {service.included.map((item) => (
+          <li class="flex items-start gap-4 bg-ivory-deep p-7 sm:p-9">
+            <Icon name="check" size={22} class="mt-1 shrink-0 text-brass-deep" />
+            <span class="font-serif text-2xl leading-snug">{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {isDesign && (
+    <section class="py-24 sm:py-28" aria-labelledby="portfolio-title">
+      <div class="container-luxe">
+        <SectionHeader eyebrow="Portfolio" id="portfolio-title" title="Selected projects" intro="A selection of private spaces. Details are shared with permission only." class="mb-14" />
+        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {portfolio.map((p) => (
+            <li data-reveal>
+              <figure>
+                <div class="overflow-hidden">
+                  <Picture src={p.image} alt={`${p.title}, ${p.type.toLowerCase()} project`} widths={[480, 720, 960]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" formats={['avif', 'webp']} class="aspect-[4/3] w-full object-cover transition-transform duration-[1600ms] hover:scale-[1.03]" />
+                </div>
+                <figcaption class="mt-4 flex items-baseline justify-between gap-4 border-b hairline pb-4">
+                  <span class="font-serif text-xl">{p.title}</span>
+                  <span class="eyebrow shrink-0 text-brass-deep">{p.type}</span>
+                </figcaption>
+                <p class="mt-2 text-sm text-stone">{p.location}</p>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {isRetreats && (
+    <section class="py-24 sm:py-28" aria-labelledby="itineraries-title">
+      <div class="container-luxe">
+        <SectionHeader eyebrow="Sample itineraries" id="itineraries-title" title="Ideas to begin from" intro="Illustrative examples only. Every retreat is designed privately around you." class="mb-14" />
+        <ul class="grid gap-8 lg:grid-cols-3">
+          {itineraries.map((it) => (
+            <li class="flex flex-col border hairline bg-ivory" data-reveal>
+              <Picture src={it.image} alt={it.alt} widths={[480, 720, 960]} sizes="(min-width: 1024px) 33vw, 100vw" formats={['avif', 'webp']} class="aspect-[3/2] w-full object-cover" />
+              <div class="flex flex-1 flex-col p-7">
+                <p class="eyebrow text-brass-deep">{it.duration} · {it.place}</p>
+                <h3 class="mt-3 text-3xl">{it.title}</h3>
+                <p class="mt-3 text-stone">{it.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="bg-ink py-24 text-ivory sm:py-28" aria-labelledby="how-title">
+    <div class="container-luxe">
+      <SectionHeader eyebrow="How it works" id="how-title" title="From first conversation to ongoing support" tone="dark" class="mb-16" />
+      <ProcessSteps steps={service.how} tone="dark" />
+    </div>
+  </section>
+
+  <section class="py-24 sm:py-28" aria-labelledby="faq-title">
+    <div class="container-luxe grid gap-14 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <SectionHeader eyebrow="Questions" id="faq-title" title="Frequently asked" />
+        <p class="mt-6 text-stone" data-reveal>Anything else? <a href="/enquire/" class="text-ink underline decoration-brass underline-offset-4">Ask in confidence</a>.</p>
+      </div>
+      <div class="border-t hairline lg:col-span-7 lg:col-start-6">
+        {service.faqs.map((f) => (
+          <details class="group border-b hairline">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-serif text-2xl [&::-webkit-details-marker]:hidden">
+              {f.q}
+              <Icon name="plus" size={22} class="shrink-0 text-brass-deep transition-transform duration-500 group-open:rotate-45" />
+            </summary>
+            <p class="pb-7 text-stone">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t hairline py-24 sm:py-28" aria-labelledby="other-title">
+    <div class="container-luxe">
+      <SectionHeader eyebrow="Also available" id="other-title" title="Other services" class="mb-12" />
+      <div class="grid gap-x-8 gap-y-6 sm:grid-cols-3">
+        {others.map((s) => <ServiceCard service={s} index={services.indexOf(s)} />)}
+      </div>
+    </div>
+  </section>
+
+  <CTABanner title={`Enquire about ${service.shortTitle.toLowerCase()}`} primaryHref={`/enquire/?service=${encodeURIComponent(service.title)}`} image={service.image} />
+</BaseLayout>

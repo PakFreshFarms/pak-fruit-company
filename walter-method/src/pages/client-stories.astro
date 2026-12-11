@@ -1,0 +1,59 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import { testimonials, caseStudies } from '@/data/site';
+import { reviewSchemas, breadcrumbSchema } from '@/data/schema';
+import travel from '@/images/travel-residence.jpg';
+---
+<BaseLayout
+  title="Client Stories & Testimonials | The Walter Method"
+  description="What private clients say about working with Ben Walter. Testimonials and anonymised case studies from residential coaching, superyacht and family office work."
+  schema={[...reviewSchemas(), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Client Stories', path: '/client-stories/' }])]}
+>
+  <PageHero eyebrow="Client stories" title="In their words" intro="Every client is private, so names are never shared. These are their words, published with permission." image={travel} imageAlt="A terrace overlooking the coast at a private residence" size="medium" />
+
+  <section class="py-24 sm:py-32" aria-labelledby="testimonials-title">
+    <div class="container-luxe">
+      <h2 id="testimonials-title" class="sr-only">Testimonials</h2>
+      <div class="grid gap-16 lg:grid-cols-2 lg:gap-20">
+        {testimonials.map((t) => (
+          <figure class="border-t hairline pt-10" data-reveal>
+            <span class="block font-serif text-7xl leading-none text-brass-deep" aria-hidden="true">&ldquo;</span>
+            <blockquote class="font-serif text-[1.65rem] leading-[1.4] sm:text-3xl"><p>{t.quote}</p></blockquote>
+            <figcaption class="eyebrow mt-8 text-stone">{t.author} <span class="text-brass-deep">·</span> {t.location}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-ivory-deep py-24 sm:py-32" aria-labelledby="cases-title">
+    <div class="container-luxe">
+      <SectionHeader eyebrow="Case studies" id="cases-title" title="Selected work, anonymised" intro="Client details are always withheld. Each case study is shared with the client's consent." class="mb-14" />
+      <ul class="grid gap-8 lg:grid-cols-3">
+        {caseStudies.map((c) => (
+          <li class="flex flex-col bg-ivory" data-reveal>
+            <div class="relative">
+              <Picture src={c.image} alt="" widths={[480, 720, 960]} sizes="(min-width: 1024px) 33vw, 100vw" formats={['avif', 'webp']} class="aspect-[3/2] w-full object-cover" />
+              <span class="eyebrow absolute top-4 left-4 bg-ink px-3 py-1.5 text-ivory">Placeholder</span>
+            </div>
+            <article class="flex flex-1 flex-col p-7">
+              <p class="eyebrow text-brass-deep">{c.label}</p>
+              <h3 class="mt-3 text-2xl">{c.title}</h3>
+              <dl class="mt-5 space-y-4 text-[0.95rem]">
+                <div><dt class="eyebrow text-ink">Context</dt><dd class="mt-1 text-stone">{c.challenge}</dd></div>
+                <div><dt class="eyebrow text-ink">Approach</dt><dd class="mt-1 text-stone">{c.approach}</dd></div>
+                <div><dt class="eyebrow text-ink">Outcome</dt><dd class="mt-1 text-stone">{c.outcome}</dd></div>
+              </dl>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CTABanner />
+</BaseLayout>

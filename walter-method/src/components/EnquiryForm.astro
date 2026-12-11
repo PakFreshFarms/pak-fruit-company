@@ -1,0 +1,133 @@
+---
+/**
+ * Netlify Forms enquiry form.
+ * - Detected by Netlify at build time via data-netlify="true" (static HTML).
+ * - Honeypot field "bot-field" for spam.
+ * - Progressive enhancement: posts with fetch and shows an inline success state;
+ *   without JavaScript it falls back to /enquire/thank-you/.
+ */
+import { enquiryOptions } from '@/data/site';
+const field = 'mt-2 block w-full rounded-none border-0 border-b border-ink/40 bg-transparent px-0 py-3 text-base text-ink placeholder:text-stone/80 focus:border-ink focus:ring-0 focus:outline-none';
+const label = 'eyebrow text-ink';
+---
+<div data-enquiry>
+  <form
+    name="enquiry"
+    method="POST"
+    action="/enquire/thank-you/"
+    data-netlify="true"
+    netlify-honeypot="bot-field"
+    class="grid gap-x-8 gap-y-9 sm:grid-cols-2"
+    data-enquiry-form
+  >
+    <input type="hidden" name="form-name" value="enquiry" />
+    <p class="hidden" aria-hidden="true">
+      <label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+    </p>
+
+    <div>
+      <label for="f-name" class={label}>Name <span aria-hidden="true" class="text-brass-deep">*</span></label>
+      <input id="f-name" name="name" type="text" autocomplete="name" required class={field} />
+    </div>
+    <div>
+      <label for="f-email" class={label}>Email <span aria-hidden="true" class="text-brass-deep">*</span></label>
+      <input id="f-email" name="email" type="email" autocomplete="email" required class={field} />
+    </div>
+    <div>
+      <label for="f-phone" class={label}>Phone / WhatsApp <span class="normal-case tracking-normal text-stone">(optional)</span></label>
+      <input id="f-phone" name="phone" type="tel" autocomplete="tel" class={field} />
+    </div>
+    <div>
+      <label for="f-service" class={label}>Service of interest <span aria-hidden="true" class="text-brass-deep">*</span></label>
+      <select id="f-service" name="service" required class={field}>
+        <option value="">Please select</option>
+        {enquiryOptions.services.map((s) => <option value={s}>{s}</option>)}
+      </select>
+    </div>
+    <div>
+      <label for="f-location" class={label}>Location or vessel</label>
+      <input id="f-location" name="location" type="text" class={field} placeholder="e.g. London, Côte d'Azur, M/Y name" />
+    </div>
+    <div>
+      <label for="f-timeframe" class={label}>Timeframe</label>
+      <select id="f-timeframe" name="timeframe" class={field}>
+        <option value="">Please select</option>
+        {enquiryOptions.timeframes.map((s) => <option value={s}>{s}</option>)}
+      </select>
+    </div>
+    <div>
+      <label for="f-household" class={label}>Household size</label>
+      <select id="f-household" name="household" class={field}>
+        <option value="">Please select</option>
+        {enquiryOptions.householdSizes.map((s) => <option value={s}>{s}</option>)}
+      </select>
+    </div>
+    <div>
+      <label for="f-referral" class={label}>How did you hear about us?</label>
+      <select id="f-referral" name="referral" class={field}>
+        <option value="">Please select</option>
+        {enquiryOptions.referral.map((s) => <option value={s}>{s}</option>)}
+      </select>
+    </div>
+    <div class="sm:col-span-2">
+      <label for="f-message" class={label}>Message <span aria-hidden="true" class="text-brass-deep">*</span></label>
+      <textarea id="f-message" name="message" rows="5" required class={field} placeholder="A little about what you are looking for"></textarea>
+    </div>
+    <div class="sm:col-span-2">
+      <label class="flex cursor-pointer items-start gap-4 text-[0.95rem] text-stone">
+        <input type="checkbox" name="consent" value="yes" required class="mt-1 h-5 w-5 shrink-0 accent-ink" />
+        <span>I agree to The Walter Method storing and using these details to respond to my enquiry, as described in the <a href="/privacy-policy/" class="text-ink underline decoration-brass underline-offset-4">privacy policy</a>. <span aria-hidden="true" class="text-brass-deep">*</span></span>
+      </label>
+    </div>
+    <div class="flex flex-col gap-5 sm:col-span-2 sm:flex-row sm:items-center">
+      <button type="submit" class="eyebrow inline-flex min-h-13 items-center justify-center gap-3 bg-ink px-10 text-ivory transition-colors duration-500 hover:bg-brass-deep disabled:opacity-70" data-submit>
+        Send enquiry
+      </button>
+      <p class="text-sm text-stone"><span aria-hidden="true" class="text-brass-deep">*</span> Required. Your details are never shared.</p>
+    </div>
+    <p class="hidden text-[0.95rem] text-[#8a2a1f] sm:col-span-2" role="alert" data-error>
+      Something went wrong sending your enquiry. Please try again, or email ben@thewaltermethod.co.uk directly.
+    </p>
+  </form>
+
+  <div class="hidden border-t border-ink pt-10" data-success tabindex="-1" role="status">
+    <p class="eyebrow text-brass-deep">Enquiry received</p>
+    <h2 class="mt-4 text-4xl sm:text-5xl">Thank you</h2>
+    <p class="mt-5 max-w-xl text-lg text-stone">Your enquiry has been received and will be read personally by Ben. You can expect a reply within two working days, in complete confidence.</p>
+  </div>
+</div>
+
+<script>
+  declare global { interface Window { twmTrack?: (name: string, props?: Record<string, unknown>) => void } }
+  const root = document.querySelector<HTMLElement>('[data-enquiry]');
+  const form = root?.querySelector<HTMLFormElement>('[data-enquiry-form]');
+  if (root && form) {
+    const params = new URLSearchParams(location.search);
+    const pre = params.get('service');
+    const select = form.querySelector<HTMLSelectElement>('#f-service');
+    if (pre && select && Array.from(select.options).some((o) => o.value === pre)) select.value = pre;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const error = form.querySelector<HTMLElement>('[data-error]')!;
+      const btn = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+      error.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Sending';
+      try {
+        const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
+        const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+        if (!res.ok) throw new Error(String(res.status));
+        window.twmTrack?.('enquiry_submitted', { service: String(new FormData(form).get('service') || '') });
+        form.classList.add('hidden');
+        const success = root.querySelector<HTMLElement>('[data-success]')!;
+        success.classList.remove('hidden');
+        success.focus();
+      } catch {
+        error.classList.remove('hidden');
+        btn.disabled = false;
+        btn.textContent = 'Send enquiry';
+      }
+    });
+  }
+</script>

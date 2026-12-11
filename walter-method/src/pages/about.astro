@@ -1,0 +1,71 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import CredentialsStrip from '@/components/CredentialsStrip.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import Button from '@/components/Button.astro';
+import { site } from '@/data/site';
+import { personSchema, breadcrumbSchema } from '@/data/schema';
+import portrait from '@/images/coach-portrait.jpg';
+import deck from '@/images/yacht-deck.jpg';
+import cycling from '@/images/coastal-cycling.jpg';
+---
+<BaseLayout
+  title="About Ben Walter | Superyacht & Private Personal Trainer | The Walter Method"
+  description="Ben Walter is a London based private personal trainer and wellness consultant with 10+ years coaching, a background as a superyacht fleet trainer and experience designing private wellness spaces."
+  schema={[personSchema(), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }])]}
+  solidHeader
+>
+  <section class="pt-32 pb-20 sm:pt-40 sm:pb-28">
+    <div class="container-luxe grid items-end gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <p class="eyebrow mb-6 flex items-center gap-4 text-brass-deep"><span class="inline-block h-px w-8 bg-current" aria-hidden="true"></span>About</p>
+        <h1 class="text-5xl sm:text-7xl">Ben Walter</h1>
+        <p class="mt-8 font-serif text-[1.8rem] leading-snug">Founder of The Walter Method. A coach with {site.experience} of experience, shaped by life at sea and in private homes.</p>
+        <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+          <Button href="/enquire/" arrow>Begin the conversation</Button>
+          <Button href={site.social.linkedin} variant="outline" external>LinkedIn</Button>
+        </div>
+      </div>
+      <div class="lg:col-span-5 lg:col-start-8">
+        <Picture src={portrait} alt="Portrait of Ben Walter, founder of The Walter Method" widths={[480, 720, 1000]} sizes="(min-width: 1024px) 40vw, 100vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" class="aspect-[4/5] w-full object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t hairline py-24 sm:py-28" aria-labelledby="story-title">
+    <div class="container-luxe grid gap-14 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <SectionHeader eyebrow="Background" id="story-title" title="Discretion learned at sea" />
+      </div>
+      <div class="space-y-6 text-lg text-stone lg:col-span-7 lg:col-start-6" data-reveal>
+        <p>Ben spent several years as a fleet personal trainer aboard some of the world's largest private and charter superyachts. Life on board shaped his understanding of discretion, adaptability and attention to detail: training principals and guests in changing conditions, within tight schedules, and always with complete confidentiality.</p>
+        <p>For the past 3 years he has also been designing exclusive wellness projects around the world, from private gyms and recovery suites in residences to wellness spaces on yachts and in hospitality.</p>
+        <p>Today, through The Walter Method, he works with a small number of private clients, families and family offices, in London and wherever in the world they need him.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-ivory-deep py-24 sm:py-28" aria-labelledby="outside-title">
+    <div class="container-luxe grid items-center gap-14 lg:grid-cols-2">
+      <div class="grid grid-cols-2 gap-4" data-reveal>
+        <Picture src={deck} alt="A superyacht deck, where Ben spent several years as a fleet trainer" widths={[360, 640]} sizes="(min-width: 1024px) 25vw, 50vw" formats={['avif', 'webp']} class="aspect-[3/4] w-full object-cover" />
+        <Picture src={cycling} alt="A coastal road of the kind Ben rides when cycling competitively" widths={[360, 640]} sizes="(min-width: 1024px) 25vw, 50vw" formats={['avif', 'webp']} class="mt-12 aspect-[3/4] w-full object-cover" />
+      </div>
+      <div>
+        <SectionHeader eyebrow="Outside work" id="outside-title" title="Practising what he coaches" />
+        <p class="mt-8 text-lg text-stone" data-reveal>Outside work Ben competes in marathons and triathlons, cycles competitively and has a long-standing interest in rugby. That personal experience of training, competing and recovering informs the way he coaches every client.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 sm:py-28" aria-labelledby="credentials-title">
+    <div class="container-luxe">
+      <SectionHeader eyebrow="Credentials" id="credentials-title" title="Qualifications and experience" class="mb-14" />
+      <CredentialsStrip detailed />
+    </div>
+  </section>
+
+  <CTABanner />
+</BaseLayout>

@@ -1,0 +1,82 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import ProcessSteps from '@/components/ProcessSteps.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import Marquee from '@/components/Marquee.astro';
+import { principles, privateGym } from '@/data/site';
+import { breadcrumbSchema } from '@/data/schema';
+import training from '@/images/training-session.jpg';
+import travel from '@/images/travel-residence.jpg';
+---
+<BaseLayout
+  title="The Method: Discreet, Bespoke Private Coaching | The Walter Method"
+  description="The philosophy behind The Walter Method: discretion, precision, adaptability and results. Private coaching at your residence, between homes or while travelling."
+  schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'The Method', path: '/the-method/' }])]}
+>
+  <PageHero
+    eyebrow="The Method"
+    title="A standard that travels with you"
+    intro="Private coaching shaped entirely around your life, your homes and the places you go."
+    image={privateGym}
+    imageAlt="A private residence gym in low evening light"
+  />
+
+  <section class="py-24 sm:py-32" aria-labelledby="philosophy-title">
+    <div class="container-luxe grid gap-14 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <SectionHeader eyebrow="Philosophy" id="philosophy-title" title="Selective by design" />
+      </div>
+      <div class="space-y-6 text-lg text-stone lg:col-span-6 lg:col-start-7" data-reveal>
+        <p class="font-serif text-[1.8rem] leading-snug text-ink">The Walter Method works with a selective group of private clients by design.</p>
+        <p>Keeping the client list small means every programme receives genuine attention. Ben knows your goals, your history and your diary, and he adapts quietly as each of them changes.</p>
+        <p>Training can take place in a private residence, between international homes or while travelling. Wherever you are, the approach is the same: considered, discreet and built around you rather than a template.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t hairline bg-ivory-deep py-24 sm:py-32" aria-labelledby="principles-title">
+    <div class="container-luxe">
+      <SectionHeader eyebrow="Principles" id="principles-title" title="Four principles, without exception" class="mb-16" />
+      <div class="grid gap-px bg-hairline sm:grid-cols-2" data-reveal>
+        {principles.map((p, i) => (
+          <article class="bg-ivory-deep p-8 sm:p-12">
+            <p class="eyebrow text-brass-deep">{String(i + 1).padStart(2, '0')}</p>
+            <h3 class="mt-4 text-4xl">{p.title}</h3>
+            <p class="mt-4 max-w-md text-stone">{p.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 sm:py-32" aria-labelledby="settings-title">
+    <div class="container-luxe grid items-center gap-14 lg:grid-cols-2">
+      <div class="grid grid-cols-2 gap-4" data-reveal>
+        <Picture src={training} alt="Coaching detail in a private gym" widths={[360, 640]} sizes="(min-width: 1024px) 25vw, 50vw" formats={['avif', 'webp']} class="aspect-[3/4] w-full object-cover" />
+        <Picture src={travel} alt="A terrace overlooking the coast at a private residence" widths={[360, 640]} sizes="(min-width: 1024px) 25vw, 50vw" formats={['avif', 'webp']} class="mt-12 aspect-[3/4] w-full object-cover" />
+      </div>
+      <div>
+        <SectionHeader eyebrow="Every setting" id="settings-title" title="Home, estate, sea or summit" />
+        <ul class="mt-10 divide-y hairline border-y hairline" data-reveal>
+          {['A fully equipped private gym', 'Estate grounds and home studios', 'Superyachts at anchor or under way', 'Hotels and residences between destinations', 'Mountains, coastlines and trails'].map((t) => (
+            <li class="flex items-center gap-5 py-4 text-lg"><span class="h-px w-6 bg-brass" aria-hidden="true"></span>{t}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Marquee />
+
+  <section class="py-24 sm:py-32" aria-labelledby="process-title">
+    <div class="container-luxe">
+      <SectionHeader eyebrow="The process" id="process-title" title="How we begin" intro="A simple, private process designed to respect your time." class="mb-16" />
+      <ProcessSteps />
+    </div>
+  </section>
+
+  <CTABanner />
+</BaseLayout>

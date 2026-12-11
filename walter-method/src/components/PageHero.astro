@@ -1,0 +1,36 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props {
+  title: string;
+  eyebrow?: string;
+  intro?: string;
+  image: ImageMetadata;
+  imageAlt: string;
+  size?: 'full' | 'tall' | 'medium';
+}
+const { title, eyebrow, intro, image, imageAlt, size = 'tall' } = Astro.props;
+const heights = { full: 'min-h-[100svh]', tall: 'min-h-[78svh]', medium: 'min-h-[62svh]' };
+---
+<section class:list={['relative isolate flex items-end overflow-hidden bg-ink text-ivory', heights[size]]}>
+  <div class="absolute inset-0 -z-10">
+    <Picture
+      src={image}
+      alt={imageAlt}
+      widths={[640, 960, 1280, 1920, 2400]}
+      sizes="100vw"
+      formats={['avif', 'webp']}
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-x-0 -top-[8%] h-[116%] w-full object-cover"
+      data-parallax="0.15"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/35 to-ink/45" aria-hidden="true"></div>
+  </div>
+  <div class="container-luxe pt-36 pb-16 sm:pb-24">
+    {eyebrow && <p class="eyebrow mb-6 flex items-center gap-4 text-ivory/90"><span class="inline-block h-px w-8 bg-brass" aria-hidden="true"></span>{eyebrow}</p>}
+    <h1 class:list={['max-w-5xl', size === 'full' ? 'text-[3.4rem] leading-[1] sm:text-8xl lg:text-[8.5rem]' : 'text-5xl sm:text-7xl']} set:html={title} />
+    {intro && <p class="mt-7 max-w-2xl text-lg text-ivory/90 sm:text-xl">{intro}</p>}
+    <slot />
+  </div>
+</section>

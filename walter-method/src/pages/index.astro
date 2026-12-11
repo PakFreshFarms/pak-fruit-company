@@ -1,0 +1,94 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Button from '@/components/Button.astro';
+import StatsStrip from '@/components/StatsStrip.astro';
+import Marquee from '@/components/Marquee.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import ServiceCard from '@/components/ServiceCard.astro';
+import ProcessSteps from '@/components/ProcessSteps.astro';
+import TestimonialCarousel from '@/components/TestimonialCarousel.astro';
+import CredentialsStrip from '@/components/CredentialsStrip.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import { site, services, heroSuperyacht } from '@/data/site';
+import { personSchema, reviewSchemas } from '@/data/schema';
+import training from '@/images/training-session.jpg';
+---
+<BaseLayout
+  title="The Walter Method | Private Personal Trainer London & Superyacht Wellness"
+  description="A private wellness consultancy for high net worth clients, family offices and superyacht owners. Residential coaching, yacht and travel training, private gym design and retreats. London, available globally."
+  schema={[personSchema(), ...reviewSchemas()]}
+>
+  <PageHero
+    size="full"
+    eyebrow="Private Wellness Consultancy · London & worldwide"
+    title="The Walter Method"
+    intro={site.description}
+    image={heroSuperyacht}
+    imageAlt="A superyacht at anchor on calm water in the evening light"
+  >
+    <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+      <Button href="/enquire/" variant="light" arrow>Begin the conversation</Button>
+      <Button href="/services/" variant="outline-light">View services</Button>
+    </div>
+  </PageHero>
+
+  <StatsStrip />
+  <Marquee />
+
+  <section class="py-24 sm:py-32" aria-labelledby="services-title">
+    <div class="container-luxe">
+      <div class="mb-14 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <SectionHeader eyebrow="Services" id="services-title" title="Wellness, wherever you are" intro="Four ways of working, each one built around the way you live: at home, at sea, on the move and in the spaces you create." />
+        <Button href="/services/" variant="text" arrow class="shrink-0">All services</Button>
+      </div>
+      <div class="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
+        {services.map((s, i) => <ServiceCard service={s} index={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-ivory-deep py-24 sm:py-32" aria-labelledby="philosophy-title">
+    <div class="container-luxe grid items-center gap-14 lg:grid-cols-12">
+      <div class="overflow-hidden lg:col-span-5" data-reveal>
+        <Picture src={training} alt="Close detail of a one-to-one coaching session in a private gym" widths={[480, 800, 1100]} sizes="(min-width: 1024px) 40vw, 100vw" formats={['avif', 'webp']} class="aspect-[4/5] w-full object-cover" />
+      </div>
+      <div class="lg:col-span-6 lg:col-start-7">
+        <SectionHeader eyebrow="Philosophy" id="philosophy-title" title="Selective by design" />
+        <div class="mt-8 space-y-5 text-lg text-stone" data-reveal>
+          <p>The Walter Method works with a selective group of private clients by design. That focus allows complete attention to each person, their goals and the way they live.</p>
+          <p>Whether training takes place in a private residence, between international homes or while travelling, the standard never changes. Discreet, precise and built entirely around you.</p>
+        </div>
+        <div class="mt-10" data-reveal><Button href="/the-method/" variant="outline" arrow>Discover the method</Button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 sm:py-32" aria-labelledby="process-title">
+    <div class="container-luxe">
+      <SectionHeader eyebrow="The process" id="process-title" title="Four quiet steps" intro="Every relationship begins with a private conversation and continues for as long as it is useful to you." class="mb-16" />
+      <ProcessSteps />
+    </div>
+  </section>
+
+  <section class="bg-ink py-24 text-ivory sm:py-32" aria-labelledby="testimonials-title">
+    <div class="container-luxe">
+      <h2 class="eyebrow mb-10 font-sans text-brass" id="testimonials-title">In confidence</h2>
+      <TestimonialCarousel />
+      <div class="mt-12"><Button href="/client-stories/" variant="outline-light" size="sm" arrow>Client stories</Button></div>
+    </div>
+  </section>
+
+  <section class="py-24 sm:py-28" aria-labelledby="credentials-title">
+    <div class="container-luxe">
+      <div class="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+        <SectionHeader eyebrow="Credentials" id="credentials-title" title="Qualified, experienced, trusted" />
+        <Button href="/about/" variant="text" arrow class="shrink-0">About Ben</Button>
+      </div>
+      <CredentialsStrip />
+    </div>
+  </section>
+
+  <CTABanner />
+</BaseLayout>

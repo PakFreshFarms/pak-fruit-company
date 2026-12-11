@@ -1,0 +1,8 @@
+---
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<span class:list={['inline-flex flex-col leading-none whitespace-nowrap', cls]}>
+  <span class="font-serif text-[1.3rem] tracking-[0.03em] sm:text-[1.6rem]">The Walter Method</span>
+  <span class="mt-1.5 hidden font-sans text-[0.58rem] font-medium uppercase tracking-[0.32em] opacity-90 sm:block">Private Wellness Consultancy</span>
+</span>
