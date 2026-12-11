@@ -35,10 +35,10 @@ export const site = {
   location: 'Based London, UK · Available globally',
   city: 'London',
   country: 'GB',
-  // PLACEHOLDER: replace with Ben's WhatsApp number in international format, digits only (e.g. 447700900000)
-  whatsapp: '440000000000',
-  // PLACEHOLDER: replace with Ben's Calendly (or similar) booking link
-  calendly: 'https://calendly.com/PLACEHOLDER/discovery-call',
+  // SAMPLE: Ofcom fictional number. Replace with Ben's WhatsApp number, digits only (e.g. 447700900000)
+  whatsapp: '447700900123',
+  // SAMPLE: opens an email titled "Discovery call". Replace with Ben's Calendly (or similar) booking link
+  calendly: 'mailto:ben@thewaltermethod.co.uk?subject=Discovery%20call%20request',
   social: {
     linkedin: 'https://www.linkedin.com/in/ben-walter-15a97993/',
     instagram: 'https://www.instagram.com/the.waltermethod/',
@@ -293,17 +293,17 @@ export const services: Service[] = [
 ];
 
 export const portfolio = [
-  // PLACEHOLDER projects: replace titles, locations and images with real (and client-approved) work.
-  { title: 'Private residence gym', location: 'PLACEHOLDER · London', type: 'Residence', image: p1 },
-  { title: 'Spa and recovery suite', location: 'PLACEHOLDER · Surrey', type: 'Residence', image: p2 },
-  { title: 'Sun deck training area', location: 'PLACEHOLDER · Motor yacht', type: 'Yacht', image: p3 },
-  { title: 'Cold plunge and sauna', location: 'PLACEHOLDER · Alpine chalet', type: 'Residence', image: p4 },
-  { title: 'Guest wellness studio', location: 'PLACEHOLDER · Boutique hotel', type: 'Hospitality', image: p5 },
-  { title: 'Owner\'s gym refit', location: 'PLACEHOLDER · Sailing yacht', type: 'Yacht', image: p6 },
+  // SAMPLE projects: replace titles, locations and images with real (and client-approved) work.
+  { title: 'Private residence gym', location: 'Townhouse, Mayfair', type: 'Residence', image: p1 },
+  { title: 'Spa and recovery suite', location: 'Country estate, Surrey', type: 'Residence', image: p2 },
+  { title: 'Sun deck training area', location: '60m motor yacht, Mediterranean', type: 'Yacht', image: p3 },
+  { title: 'Cold plunge and sauna', location: 'Private chalet, Verbier', type: 'Residence', image: p4 },
+  { title: 'Guest wellness studio', location: 'Boutique hotel, Lake Como', type: 'Hospitality', image: p5 },
+  { title: 'Owner\'s gym refit', location: '45m sailing yacht, Caribbean', type: 'Yacht', image: p6 },
 ];
 
 export const itineraries = [
-  // PLACEHOLDER sample itineraries: illustrative only, adjust to the retreats Ben actually offers.
+  // SAMPLE itineraries: illustrative only, adjust to the retreats Ben actually offers.
   { title: 'High Alpine Trek', duration: '5 days', place: 'Sample · The Alps', text: 'Hut-to-hut walking at altitude, with daily mobility, recovery and mountain kitchen nutrition.', image: alpineHiking, alt: 'Alpine trail with mountains in the distance' },
   { title: 'Coastal Road Tour', duration: '4 days', place: 'Sample · Mediterranean coast', text: 'Quiet coastal roads and climbs, a support vehicle throughout and recovery sessions each evening.', image: coastalCycling, alt: 'A road curving along a coastline above the sea' },
   { title: 'Trail Running Escape', duration: '3 days', place: 'Sample · Highlands', text: 'Guided trail runs over wild terrain, technique coaching and restorative sessions in between.', image: trailRunning, alt: 'Open high ground with a running trail across it' },
@@ -325,10 +325,10 @@ export const testimonials = [
 ];
 
 export const caseStudies = [
-  // PLACEHOLDER: Ben to replace with real, anonymised and client-approved case studies.
-  { label: 'Family office · Residential', title: 'PLACEHOLDER: Retained household coaching', challenge: 'Describe the household and what they needed.', approach: 'Describe how the programme was structured.', outcome: 'Describe the outcome, without naming the client.', image: estateGym },
-  { label: 'Owner · Superyacht', title: 'PLACEHOLDER: A season on board', challenge: 'Describe the vessel context and the owner\'s goals.', approach: 'Describe how training adapted to life at sea.', outcome: 'Describe the outcome, without naming the client.', image: yachtDeck },
-  { label: 'Residence · Design', title: 'PLACEHOLDER: Private gym and recovery suite', challenge: 'Describe the brief for the space.', approach: 'Describe the design and specification process.', outcome: 'Describe the finished space and how it is used.', image: recoverySuite },
+  // SAMPLE: illustrative case studies for the preview. Ben to replace with real, anonymised and client-approved work.
+  { label: 'Family office · Residential', title: 'Retained coaching for a London household', challenge: 'A family of five with busy, changing diaries wanted one trusted coach for every generation, across a London townhouse and a country estate.', approach: 'A retained schedule with individual programmes for each family member, sessions in both home gyms and a single point of contact through the family office.', outcome: 'Consistent training through the year, with each programme adapted as school terms, travel and work commitments changed.', image: estateGym },
+  { label: 'Owner · Superyacht', title: 'A Mediterranean season on board', challenge: 'An owner wanted to keep training properly through a summer at sea, with guests on board and a compact gym below deck.', approach: 'Space-adaptive programming using the sun deck and beach club, compact equipment sourced before departure and sessions planned around the itinerary.', outcome: 'Training continued without interruption through the season and carried on remotely once the owner returned ashore.', image: yachtDeck },
+  { label: 'Residence · Design', title: 'A private gym and recovery suite', challenge: 'A new-build residence needed a training space and recovery suite that would suit two very different users.', approach: 'Layout and equipment concept developed with the architect, then full specification of gym equipment, sauna, cold plunge and finishes.', outcome: 'A calm, practical space handed over ready to use, with an induction session for the household.', image: recoverySuite },
 ];
 
 export const credentials = [

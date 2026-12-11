@@ -18,6 +18,7 @@ interface Props {
   publishedTime?: string;
 }
 const { title, description, ogImage = '/og-default.jpg', ogType = 'website', solidHeader = false, noindex = false, schema = [], publishedTime } = Astro.props;
+const isPreview = import.meta.env.PUBLIC_PREVIEW === 'true';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogUrl = new URL(ogImage, Astro.site).href;
 const jsonLd = {
@@ -33,7 +34,7 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    {(noindex || isPreview) && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#111111" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -68,6 +69,7 @@ const jsonLd = {
     </main>
     <Footer />
     <WhatsAppButton />
+    {isPreview && <p class="fixed bottom-4 left-4 z-40 rounded-full bg-ink/90 px-4 py-2 font-sans text-[0.68rem] font-medium uppercase tracking-[0.18em] text-ivory sm:bottom-6 sm:left-6">Preview · sample content</p>}
     <script>
       import '@/scripts/motion';
     </script>

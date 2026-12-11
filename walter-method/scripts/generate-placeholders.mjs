@@ -11,6 +11,8 @@ import { fileURLToPath } from 'node:url';
 const out = fileURLToPath(new URL('../src/images/', import.meta.url));
 const pub = fileURLToPath(new URL('../public/', import.meta.url));
 mkdirSync(out, { recursive: true });
+// LABELS=0 npm run images  -> placeholders without the printed "PLACEHOLDER" caption (for client previews)
+const showLabels = process.env.LABELS !== '0';
 
 const scenes = {
   sea: (w, h, c) => `
@@ -94,7 +96,7 @@ function svg(w, h, scene, pal, label) {
   </defs>
   ${scenes[scene](w, h, c)}
   <rect width="${w}" height="${h}" fill="url(#vig)"/>
-  <text x="${w * 0.04}" y="${h - h * 0.05}" font-family="sans-serif" font-size="${Math.round(h * 0.022)}" letter-spacing="3" fill="#f4f2ed" opacity=".7">PLACEHOLDER · ${label.toUpperCase()}</text>
+  ${showLabels ? `<text x="${w * 0.04}" y="${h - h * 0.05}" font-family="sans-serif" font-size="${Math.round(h * 0.022)}" letter-spacing="3" fill="#f4f2ed" opacity=".7">PLACEHOLDER · ${label.toUpperCase()}</text>` : ''}
 </svg>`;
 }
 
