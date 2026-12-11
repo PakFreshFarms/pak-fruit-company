@@ -146,7 +146,7 @@ export const services: Service[] = [
     metaDescription:
       'Private, retained personal training at your home or estate. A discreet residential personal trainer for principals, families and family offices, in London and worldwide.',
     image: estateGym,
-    imageAlt: 'A quiet private estate gym with natural light falling across the training floor',
+    imageAlt: 'A bright private gym with cardio and strength equipment',
     whoFor: [
       'Principals who want a dedicated coach without the disruption of public gyms',
       'Family offices arranging wellness support for a household or wider family',
@@ -186,7 +186,7 @@ export const services: Service[] = [
     metaDescription:
       'An experienced superyacht personal trainer for owners, guests and charter. Space-adaptive programming, equipment sourcing and coaching on extended voyages worldwide.',
     image: yachtDeck,
-    imageAlt: 'The open aft deck of a superyacht at anchor with calm water beyond',
+    imageAlt: 'A superyacht at anchor off a wooded coastline',
     whoFor: [
       'Yacht owners who want consistent coaching on board through the season',
       'Charter guests looking for a trainer for the duration of a trip',
@@ -225,7 +225,7 @@ export const services: Service[] = [
     metaDescription:
       'Private gym design, spa and recovery suite specification for residences, superyachts and hospitality. Concept to completion, built around how you train and recover.',
     image: spaInterior,
-    imageAlt: 'A calm private spa interior with soft stone finishes and arched alcoves',
+    imageAlt: 'A calm wellness room opening onto the sea',
     whoFor: [
       'Owners building or refurbishing a residence with a dedicated gym or spa',
       'Yacht owners and shipyards planning a new build or refit wellness area',
@@ -264,7 +264,7 @@ export const services: Service[] = [
     metaDescription:
       'Private luxury wellness retreats: guided hiking expeditions, cycling tours and running escapes in extraordinary landscapes. Fully planned around your goals.',
     image: alpineHiking,
-    imageAlt: 'A high alpine trail leading towards snow-capped peaks',
+    imageAlt: 'Two hikers on a mountain trail beneath snow-capped peaks',
     whoFor: [
       'Individuals who want a restorative, active break with expert guidance',
       'Families looking for a shared challenge in a remarkable setting',
@@ -304,9 +304,9 @@ export const portfolio = [
 
 export const itineraries = [
   // SAMPLE itineraries: illustrative only, adjust to the retreats Ben actually offers.
-  { title: 'High Alpine Trek', duration: '5 days', place: 'Sample · The Alps', text: 'Hut-to-hut walking at altitude, with daily mobility, recovery and mountain kitchen nutrition.', image: alpineHiking, alt: 'Alpine trail with mountains in the distance' },
-  { title: 'Coastal Road Tour', duration: '4 days', place: 'Sample · Mediterranean coast', text: 'Quiet coastal roads and climbs, a support vehicle throughout and recovery sessions each evening.', image: coastalCycling, alt: 'A road curving along a coastline above the sea' },
-  { title: 'Trail Running Escape', duration: '3 days', place: 'Sample · Highlands', text: 'Guided trail runs over wild terrain, technique coaching and restorative sessions in between.', image: trailRunning, alt: 'Open high ground with a running trail across it' },
+  { title: 'High Alpine Trek', duration: '5 days', place: 'Sample · The Alps', text: 'Hut-to-hut walking at altitude, with daily mobility, recovery and mountain kitchen nutrition.', image: alpineHiking, alt: 'Hikers on a mountain trail' },
+  { title: 'Coastal Road Tour', duration: '4 days', place: 'Sample · Mediterranean coast', text: 'Quiet coastal roads and climbs, a support vehicle throughout and recovery sessions each evening.', image: coastalCycling, alt: 'Two cyclists riding a coastal road' },
+  { title: 'Trail Running Escape', duration: '3 days', place: 'Sample · Highlands', text: 'Guided trail runs over wild terrain, technique coaching and restorative sessions in between.', image: trailRunning, alt: 'Runners silhouetted against the evening sky' },
 ];
 
 export const testimonials = [

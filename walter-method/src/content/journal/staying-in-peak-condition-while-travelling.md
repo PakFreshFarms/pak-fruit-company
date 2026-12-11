@@ -3,7 +3,7 @@ title: Staying in peak condition while travelling between residences
 description: How busy principals can keep training consistent while moving between homes, time zones and yachts, with practical advice from a private personal trainer.
 pubDate: 2026-09-02
 heroImage: ../../images/travel-residence.jpg
-heroAlt: A terrace overlooking the coast at a private residence
+heroAlt: A modern private villa with a swimming pool
 category: Travel
 ---
 

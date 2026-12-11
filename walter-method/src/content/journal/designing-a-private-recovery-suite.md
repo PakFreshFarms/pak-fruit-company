@@ -3,7 +3,7 @@ title: Designing a private recovery suite
 description: What to consider when designing a private recovery suite or home spa, from sauna and cold plunge to layout, lighting and how the space fits the way you live.
 pubDate: 2026-07-21
 heroImage: ../../images/recovery-suite.jpg
-heroAlt: A calm, dimly lit private recovery suite
+heroAlt: A calm treatment room with towels and soft natural light
 category: Wellness Design
 ---
 

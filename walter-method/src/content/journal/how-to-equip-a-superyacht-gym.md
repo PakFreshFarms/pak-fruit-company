@@ -3,7 +3,7 @@ title: How to equip a superyacht gym
 description: A superyacht personal trainer's guide to equipping a yacht gym that works at sea, from space and weight to motion, stowage and the kit that earns its place.
 pubDate: 2026-10-14
 heroImage: ../../images/yacht-deck.jpg
-heroAlt: The aft deck of a superyacht at anchor, a space often used for training
+heroAlt: A superyacht at anchor off a wooded coastline
 category: Superyacht
 ---
 

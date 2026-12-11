@@ -1,6 +1,6 @@
 # Images
 
-Every photo on the site lives in this one folder. The current files are **tonal placeholders** (each has "PLACEHOLDER" printed on it).
+Every photo on the site lives in this one folder. The current files are **sample stock photos from Unsplash** (free to use under the Unsplash licence, no attribution required). Replace them with your own photography before launch. In particular, `coach-portrait.jpg` is a stock training shot, **not Ben**, and the portfolio photos are not real projects.
 To swap a photo, replace the file with a real photo **of the same file name** (JPG, at least the size listed). Astro automatically
 creates AVIF/WebP versions at several sizes, with lazy loading, when the site is built.
 
@@ -21,4 +21,4 @@ creates AVIF/WebP versions at several sizes, with lazy loading, when the site is
 | portfolio-01 … 06.jpg | 1400×1050 | Real wellness design projects (with client permission) |
 
 Social share image: `public/og-default.jpg` (1200×630). Service and journal pages generate their own share image from their main photo.
-Run `npm run images` only if you want to regenerate the placeholders (it overwrites these files).
+`npm run images` regenerates plain tonal placeholders and **overwrites these photos**, so only run it if you want to go back to placeholders.
