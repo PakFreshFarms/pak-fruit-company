@@ -1,0 +1,16 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/Button.astro';
+---
+
+<BaseLayout title="Page not found" description="This page could not be found." solidHeader noindex>
+  <section class="container-text flex min-h-[80svh] flex-col justify-center pt-36 pb-24 text-center">
+    <p class="font-serif text-8xl italic text-brass-deep" aria-hidden="true">404</p>
+    <h1 class="display-md mt-6">This page has drifted off course</h1>
+    <p class="lead mt-6 text-stone-dark">The page you were looking for has moved or no longer exists. Let us take you somewhere calmer.</p>
+    <div class="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
+      <Button href="/">Return home</Button>
+      <Button href="/enquire" variant="secondary">Make an enquiry</Button>
+    </div>
+  </section>
+</BaseLayout>

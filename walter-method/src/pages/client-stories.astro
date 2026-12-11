@@ -1,0 +1,67 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import { testimonials, caseStudies, site } from '@/data/site';
+import { breadcrumbs, orgId } from '@/lib/schema';
+
+const reviews = testimonials.map((t) => ({
+  '@type': 'Review',
+  itemReviewed: { '@id': orgId },
+  reviewBody: t.quote,
+  author: { '@type': 'Person', name: `${t.author}, ${t.location}` },
+  publisher: { '@type': 'Organization', name: site.name },
+}));
+---
+
+<BaseLayout
+  title="Client Stories | Private Clients of The Walter Method"
+  description="What private clients say about working with Ben Walter. Testimonials and anonymised stories from principals and families in London, LA and beyond."
+  schema={[breadcrumbs([{ name: 'Client Stories', path: '/client-stories' }]), ...reviews]}
+  solidHeader
+>
+  <section class="container-wide pt-36 pb-16 sm:pt-44 sm:pb-24">
+    <p class="eyebrow text-brass-deep">Client stories</p>
+    <h1 class="display-lg mt-5 max-w-4xl">Trusted by principals and their families</h1>
+    <p class="lead mt-7 max-w-2xl text-stone-dark">
+      Every client relationship is confidential, so names are never shared. These are the words of clients who were happy to
+      describe their experience.
+    </p>
+  </section>
+
+  <section class="border-t border-ink/15" aria-label="Testimonials">
+    <div class="container-wide grid gap-px bg-ink/12 lg:grid-cols-2">
+      {
+        testimonials.map((t) => (
+          <figure class="reveal flex flex-col bg-ivory py-16 lg:px-12 lg:py-24 first:lg:pl-0 last:lg:pr-0">
+            <span class="block font-serif text-7xl leading-none text-brass-deep" aria-hidden="true">&ldquo;</span>
+            <blockquote class="font-serif text-[1.6rem] leading-snug sm:text-3xl">
+              <p>{t.quote}</p>
+            </blockquote>
+            <figcaption class="eyebrow mt-8 text-stone-dark">{t.author}, {t.location}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="bg-mist py-24 sm:py-32" aria-labelledby="cases-title">
+    <div class="container-wide">
+      <SectionHeader eyebrow="Case studies" title="Selected work, anonymised" intro="Details are shared only with the permission of each client." id="cases-title" />
+      <ul class="mt-16 grid gap-8 lg:grid-cols-3">
+        {
+          caseStudies.map((c) => (
+            <li class="reveal relative border border-dashed border-brass-deep/60 bg-ivory p-8 sm:p-10">
+              <span class="eyebrow absolute top-0 right-0 bg-brass-deep px-3 py-1 text-[0.65rem] text-ivory">Placeholder</span>
+              <p class="eyebrow text-brass-deep">{c.label}</p>
+              <h3 class="mt-4 text-3xl">{c.title}</h3>
+              <p class="mt-4 text-stone-dark">{c.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CTABanner />
+</BaseLayout>

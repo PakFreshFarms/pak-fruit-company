@@ -1,0 +1,198 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/Button.astro';
+import Icon from '@/components/Icon.astro';
+import { site, enquiryOptions } from '@/data/site';
+import { breadcrumbs } from '@/lib/schema';
+
+const field = 'mt-2 block w-full rounded-none border-0 border-b border-ink/40 bg-transparent px-0 py-3 text-[1.0625rem] text-ink placeholder:text-stone-dark/80 focus:border-ink focus:ring-0 focus:outline-none';
+const label = 'eyebrow block text-ink';
+---
+
+<BaseLayout
+  title="Enquire | Begin a Private Conversation"
+  description="Make a private enquiry with The Walter Method. All enquiries are handled personally by Ben Walter and in complete confidence. Based London, available globally."
+  schema={[breadcrumbs([{ name: 'Enquire', path: '/enquire' }])]}
+  solidHeader
+>
+  <section class="container-wide grid gap-16 pt-36 pb-24 sm:pt-44 sm:pb-32 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <p class="eyebrow text-brass-deep">Enquire</p>
+      <h1 class="display-lg mt-5">Begin the conversation</h1>
+      <p class="lead mt-7 text-stone-dark">All enquiries are handled personally and in complete confidence.</p>
+
+      <ul class="mt-12 space-y-6 border-t border-ink/15 pt-10">
+        <li class="flex gap-4">
+          <Icon name="mail" size={24} class="mt-0.5 shrink-0 text-brass-deep" />
+          <a href={`mailto:${site.email}`} class="break-all hover:underline">{site.email}</a>
+        </li>
+        <li class="flex gap-4">
+          <Icon name="linkedin" size={24} class="mt-0.5 shrink-0 text-brass-deep" />
+          <a href={site.social.linkedin} target="_blank" rel="noopener" class="hover:underline">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        </li>
+        <li class="flex gap-4">
+          <Icon name="instagram" size={24} class="mt-0.5 shrink-0 text-brass-deep" />
+          <a href={site.social.instagram} target="_blank" rel="noopener" class="hover:underline">@the.waltermethod<span class="sr-only"> on Instagram (opens in a new tab)</span></a>
+        </li>
+        <li class="flex gap-4">
+          <Icon name="pin" size={24} class="mt-0.5 shrink-0 text-brass-deep" />
+          <span>{site.location}</span>
+        </li>
+      </ul>
+
+      <div class="mt-10 bg-mist p-8">
+        <p class="font-serif text-2xl">Prefer to speak first?</p>
+        <p class="mt-2 text-stone-dark">Choose a time for a short, private discovery call.</p>
+        <div class="mt-6">
+          <Button href={site.calendly} target="_blank" rel="noopener" variant="secondary">
+            <Icon name="calendar" size={18} /> Book a discovery call<span class="sr-only"> (opens in a new tab)</span>
+          </Button>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 lg:col-start-6">
+      <form
+        id="enquiry-form"
+        name="enquiry"
+        method="POST"
+        action="/enquire/thank-you"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        class="grid gap-x-8 gap-y-9 sm:grid-cols-2"
+        novalidate
+      >
+        <input type="hidden" name="form-name" value="enquiry" />
+        <p class="hidden" aria-hidden="true">
+          <label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+        </p>
+
+        <div>
+          <label for="name" class={label}>Name <span aria-hidden="true">*</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" required class={field} />
+        </div>
+        <div>
+          <label for="email" class={label}>Email <span aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" required class={field} />
+        </div>
+        <div>
+          <label for="phone" class={label}>Phone or WhatsApp <span class="normal-case tracking-normal text-stone-dark">(optional)</span></label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" class={field} />
+        </div>
+        <div>
+          <label for="service" class={label}>Service of interest <span aria-hidden="true">*</span></label>
+          <select id="service" name="service" required class={field}>
+            <option value="">Please choose</option>
+            {enquiryOptions.services.map((o) => <option>{o}</option>)}
+          </select>
+        </div>
+        <div>
+          <label for="location" class={label}>Location or vessel</label>
+          <input id="location" name="location" type="text" placeholder="e.g. London, or a yacht in the Mediterranean" class={field} />
+        </div>
+        <div>
+          <label for="timeframe" class={label}>Timeframe</label>
+          <select id="timeframe" name="timeframe" class={field}>
+            <option value="">Please choose</option>
+            {enquiryOptions.timeframes.map((o) => <option>{o}</option>)}
+          </select>
+        </div>
+        <div>
+          <label for="household" class={label}>Household size</label>
+          <select id="household" name="household" class={field}>
+            <option value="">Please choose</option>
+            {enquiryOptions.householdSizes.map((o) => <option>{o}</option>)}
+          </select>
+        </div>
+        <div>
+          <label for="source" class={label}>How did you hear about us?</label>
+          <select id="source" name="source" class={field}>
+            <option value="">Please choose</option>
+            {enquiryOptions.heardFrom.map((o) => <option>{o}</option>)}
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="message" class={label}>Message <span aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" rows="5" required class={field} placeholder="A little about what you are looking for"></textarea>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="flex cursor-pointer items-start gap-4 text-[0.95rem] text-stone-dark">
+            <input type="checkbox" name="consent" value="yes" required class="mt-1 h-5 w-5 shrink-0 accent-ink" />
+            <span>
+              I agree to The Walter Method storing my details to respond to this enquiry, as described in the
+              <a href="/privacy" class="text-ink underline decoration-brass underline-offset-4">privacy policy</a>. <span aria-hidden="true">*</span>
+            </span>
+          </label>
+        </div>
+        <div class="sm:col-span-2">
+          <p id="form-error" class="mb-5 hidden text-[0.95rem] text-[#8a2c1f]" role="alert"></p>
+          <Button type="submit" class="w-full sm:w-auto">Send enquiry</Button>
+          <p class="mt-5 text-sm text-stone-dark">Fields marked * are required. Ben replies personally, usually within one working day.</p>
+        </div>
+      </form>
+
+      <div id="enquiry-success" class="hidden border-t border-ink/15 pt-12" tabindex="-1" role="status" aria-live="polite">
+        <p class="eyebrow text-brass-deep">Thank you</p>
+        <h2 class="display-md mt-5">Your enquiry has been received</h2>
+        <p class="lead mt-6 text-stone-dark">
+          Thank you for getting in touch. Ben will reply personally, usually within one working day. Your details are held in
+          complete confidence.
+        </p>
+        <div class="mt-10"><Button href="/" variant="secondary">Return home</Button></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  declare global {
+    interface Window {
+      plausible?: (event: string, opts?: { props?: Record<string, string> }) => void;
+      gtag?: (...args: unknown[]) => void;
+    }
+  }
+
+  const form = document.getElementById('enquiry-form') as HTMLFormElement;
+  const success = document.getElementById('enquiry-success')!;
+  const error = document.getElementById('form-error')!;
+
+  // Preselect a service when arriving from a service page (?service=...)
+  const wanted = new URLSearchParams(location.search).get('service');
+  const select = form.querySelector<HTMLSelectElement>('#service')!;
+  if (wanted && Array.from(select.options).some((o) => o.value === wanted)) select.value = wanted;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    error.classList.add('hidden');
+    if (!form.checkValidity()) {
+      const first = form.querySelector<HTMLElement>(':invalid');
+      error.textContent = 'Please complete the required fields, including your consent to the privacy policy.';
+      error.classList.remove('hidden');
+      first?.focus();
+      return;
+    }
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    button.disabled = true;
+    button.textContent = 'Sending';
+    try {
+      const data = new FormData(form);
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(data as unknown as Record<string, string>).toString(),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      const service = String(data.get('service') || 'Unknown');
+      window.plausible?.('Enquiry', { props: { service } });
+      window.gtag?.('event', 'generate_lead', { service });
+      form.classList.add('hidden');
+      success.classList.remove('hidden');
+      success.focus();
+    } catch {
+      error.textContent = 'Sorry, something went wrong sending your enquiry. Please try again, or email ben@thewaltermethod.co.uk directly.';
+      error.classList.remove('hidden');
+      button.disabled = false;
+      button.textContent = 'Send enquiry';
+    }
+  });
+</script>

@@ -1,0 +1,64 @@
+---
+import { testimonials } from '@/data/site';
+---
+
+<div class="testimonials reveal relative" data-carousel>
+  <div class="grid" aria-live="polite">
+    {
+      testimonials.map((t, i) => (
+        <figure
+          class="slide col-start-1 row-start-1 transition-opacity duration-700 ease-[var(--ease-quiet)] data-[active=false]:pointer-events-none data-[active=false]:opacity-0"
+          data-active={i === 0 ? 'true' : 'false'}
+          aria-hidden={i === 0 ? undefined : 'true'}
+          id={`testimonial-${i}`}
+        >
+          <span class="block font-serif text-7xl leading-none text-brass" aria-hidden="true">&ldquo;</span>
+          <blockquote class="font-serif text-[1.65rem] leading-snug sm:text-4xl sm:leading-[1.25]">
+            <p>{t.quote}</p>
+          </blockquote>
+          <figcaption class="eyebrow mt-8 text-ivory/80">
+            {t.author}, {t.location}
+          </figcaption>
+        </figure>
+      ))
+    }
+  </div>
+  {
+    testimonials.length > 1 && (
+      <div class="mt-10 flex items-center gap-6">
+        <button type="button" class="h-11 w-11 border border-ivory/40 transition-colors hover:border-ivory" data-prev aria-label="Previous testimonial">
+          <span aria-hidden="true">&larr;</span>
+        </button>
+        <p class="eyebrow tabular-nums text-ivory/80" data-count>
+          1 / {testimonials.length}
+        </p>
+        <button type="button" class="h-11 w-11 border border-ivory/40 transition-colors hover:border-ivory" data-next aria-label="Next testimonial">
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    )
+  }
+</div>
+
+<noscript>
+  <style>.testimonials .slide { position: static; opacity: 1 !important; grid-row: auto !important; margin-bottom: 3rem; } .testimonials [data-prev], .testimonials [data-next], .testimonials [data-count] { display: none; }</style>
+</noscript>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('.slide'));
+    const count = root.querySelector('[data-count]');
+    let i = 0;
+    const show = (n: number) => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, j) => {
+        s.dataset.active = String(j === i);
+        if (j === i) s.removeAttribute('aria-hidden');
+        else s.setAttribute('aria-hidden', 'true');
+      });
+      if (count) count.textContent = `${i + 1} / ${slides.length}`;
+    };
+    root.querySelector('[data-prev]')?.addEventListener('click', () => show(i - 1));
+    root.querySelector('[data-next]')?.addEventListener('click', () => show(i + 1));
+  });
+</script>

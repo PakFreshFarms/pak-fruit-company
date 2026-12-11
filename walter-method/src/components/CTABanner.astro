@@ -1,0 +1,39 @@
+---
+import { Picture } from 'astro:assets';
+import coast from '@/assets/images/cta-coast.jpg';
+import Button from './Button.astro';
+import { site } from '@/data/site';
+
+interface Props { title?: string; text?: string }
+const {
+  title = 'Begin the conversation',
+  text = 'All enquiries are handled personally and in complete confidence.',
+} = Astro.props;
+---
+
+<section class="relative isolate overflow-hidden bg-ink text-ivory" aria-labelledby="cta-title">
+  <div class="absolute inset-0 -z-10 overflow-hidden">
+    <Picture
+      src={coast}
+      pictureAttributes={{ class: 'block h-full w-full' }}
+      alt=""
+      widths={[640, 1280, 1920]}
+      sizes="100vw"
+      formats={['avif', 'webp']}
+      class="h-full w-full object-cover opacity-55 will-change-transform"
+      loading="lazy"
+      decoding="async"
+      data-parallax="0.08"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/40 to-ink/30"></div>
+  </div>
+  <div class="container-wide py-28 text-center sm:py-40">
+    <p class="eyebrow reveal text-brass">Private enquiries</p>
+    <h2 id="cta-title" class="reveal display-lg mx-auto mt-6 max-w-3xl">{title}</h2>
+    <p class="reveal lead mx-auto mt-6 max-w-xl text-ivory/90">{text}</p>
+    <div class="reveal mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <Button href="/enquire" variant="light">Make an enquiry</Button>
+      <Button href={site.calendly} variant="outline-light" target="_blank" rel="noopener">Book a discovery call</Button>
+    </div>
+  </div>
+</section>

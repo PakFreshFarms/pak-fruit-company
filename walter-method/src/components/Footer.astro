@@ -1,0 +1,56 @@
+---
+import { nav, services, site } from '@/data/site';
+import Icon from './Icon.astro';
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-ink text-ivory">
+  <div class="container-wide grid gap-14 py-20 sm:py-24 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <a href="/" class="font-serif text-3xl">The Walter Method</a>
+      <p class="mt-5 max-w-sm text-ivory/80">A private wellness consultancy for principals, families and family offices.</p>
+      <p class="eyebrow mt-8 text-brass">{site.location}</p>
+    </div>
+    <nav aria-label="Footer" class="lg:col-span-2">
+      <h2 class="eyebrow text-ivory/70">Explore</h2>
+      <ul class="mt-5 space-y-3">
+        {nav.map((n) => <li><a href={n.href} class="hover:text-brass">{n.label}</a></li>)}
+        <li><a href="/enquire" class="hover:text-brass">Enquire</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Services" class="lg:col-span-3">
+      <h2 class="eyebrow text-ivory/70">Services</h2>
+      <ul class="mt-5 space-y-3">
+        {services.map((s) => <li><a href={`/services/${s.slug}`} class="hover:text-brass">{s.title}</a></li>)}
+      </ul>
+    </nav>
+    <div class="lg:col-span-3">
+      <h2 class="eyebrow text-ivory/70">Contact</h2>
+      <ul class="mt-5 space-y-3">
+        <li><a href={`mailto:${site.email}`} class="break-all hover:text-brass">{site.email}</a></li>
+        <li><a href={site.calendly} target="_blank" rel="noopener" class="hover:text-brass">Book a discovery call</a></li>
+      </ul>
+      <ul class="mt-6 flex gap-3">
+        <li>
+          <a href={site.social.linkedin} target="_blank" rel="noopener" aria-label="Ben Walter on LinkedIn (opens in a new tab)" class="flex h-11 w-11 items-center justify-center border border-ivory/25 hover:border-brass hover:text-brass">
+            <Icon name="linkedin" size={20} />
+          </a>
+        </li>
+        <li>
+          <a href={site.social.instagram} target="_blank" rel="noopener" aria-label="The Walter Method on Instagram (opens in a new tab)" class="flex h-11 w-11 items-center justify-center border border-ivory/25 hover:border-brass hover:text-brass">
+            <Icon name="instagram" size={20} />
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-ivory/15">
+    <div class="container-wide flex flex-col gap-3 py-7 text-sm text-ivory/75 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; {year} The Walter Method. All rights reserved.</p>
+      <ul class="flex gap-6">
+        <li><a href="/privacy" class="hover:text-ivory">Privacy Policy</a></li>
+        <li><a href="/terms" class="hover:text-ivory">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

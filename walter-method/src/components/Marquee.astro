@@ -1,0 +1,26 @@
+---
+import { marquee } from '@/data/site';
+const items = [...marquee, ...marquee];
+---
+
+<div class="marquee overflow-hidden border-y border-ink/12 bg-ivory py-6" aria-label="Areas of work">
+  <ul class="sr-only">{marquee.map((m) => <li>{m}</li>)}</ul>
+  <div class="marquee-track flex w-max animate-marquee items-center" aria-hidden="true">
+    {
+      items.map((item) => (
+        <span class="flex items-center font-serif text-2xl whitespace-nowrap text-ink sm:text-3xl">
+          <span class="px-8 italic">{item}</span>
+          <span class="h-1 w-1 rotate-45 bg-brass" />
+        </span>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none !important; flex-wrap: wrap; width: auto; justify-content: center; row-gap: 0.75rem; }
+    .marquee-track > span:nth-child(n + 11) { display: none; }
+  }
+</style>

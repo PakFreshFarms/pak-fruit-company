@@ -1,0 +1,98 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import Credentials from '@/components/Credentials.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import Button from '@/components/Button.astro';
+import { site } from '@/data/site';
+import { breadcrumbs, person } from '@/lib/schema';
+import portrait from '@/assets/images/ben-portrait.jpg';
+import yacht from '@/assets/images/about-yacht.jpg';
+---
+
+<BaseLayout
+  title="About Ben Walter | Superyacht & Private Personal Trainer"
+  description="Ben Walter is a London based private personal trainer and wellness consultant with 10+ years coaching, including several years as a fleet trainer aboard private and charter superyachts."
+  schema={[breadcrumbs([{ name: 'About Ben', path: '/about' }]), person()]}
+  solidHeader
+>
+  <section class="container-wide grid gap-12 pt-32 pb-20 sm:pt-40 lg:grid-cols-12 lg:items-end lg:gap-16 lg:pb-28">
+    <div class="lg:col-span-5">
+      <div class="aspect-[4/5] overflow-hidden bg-stone">
+        <Picture
+          src={portrait}
+          alt="Portrait of Ben Walter, founder of The Walter Method (placeholder image)"
+          widths={[400, 700, 1000]}
+          sizes="(min-width: 1024px) 40vw, 100vw"
+          formats={['avif', 'webp']}
+          pictureAttributes={{ class: 'block h-full w-full' }}
+          class="h-full w-full object-cover"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+    </div>
+    <div class="lg:col-span-6 lg:col-start-7">
+      <p class="eyebrow text-brass-deep">About</p>
+      <h1 class="display-lg mt-5">Ben Walter</h1>
+      <p class="lead mt-7 text-stone-dark">
+        Founder of The Walter Method. A coach with 10+ years of experience, trusted by principals, families and family offices
+        to look after their health and performance, at home and around the world.
+      </p>
+      <div class="mt-9 flex flex-col gap-4 sm:flex-row">
+        <Button href="/enquire">Begin the conversation</Button>
+        <Button href={site.social.linkedin} variant="secondary" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></Button>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-ink/15 py-24 sm:py-32" aria-labelledby="story-title">
+    <div class="container-wide grid gap-14 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="eyebrow reveal text-brass-deep">Story</p>
+        <h2 id="story-title" class="reveal display-md mt-5">Shaped at sea</h2>
+      </div>
+      <div class="lead space-y-6 text-stone-dark lg:col-span-7 lg:col-start-6">
+        <p class="reveal">
+          Ben spent several years as a fleet personal trainer aboard some of the world’s largest private and charter
+          superyachts. Life on board shaped his understanding of discretion, adaptability and attention to detail: coaching
+          guests in confined spaces, across changing time zones, to a standard that never slips.
+        </p>
+        <p class="reveal">
+          For the past 3 years he has been designing exclusive wellness projects around the world, specifying private gyms,
+          spas and recovery suites for residences, yachts and hospitality.
+        </p>
+        <p class="reveal">
+          Today he works with a small number of private clients, families and family offices, in their homes, between
+          residences and at sea.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative isolate overflow-hidden bg-ink text-ivory" aria-labelledby="outside-title">
+    <div class="absolute inset-0 -z-10">
+      <Picture src={yacht} alt="" widths={[640, 1280, 1920]} sizes="100vw" formats={['avif', 'webp']} pictureAttributes={{ class: 'block h-full w-full' }} class="h-full w-full object-cover opacity-50" loading="lazy" decoding="async" data-parallax="0.08" />
+      <div class="absolute inset-0 bg-ink/50"></div>
+    </div>
+    <div class="container-wide py-28 sm:py-40">
+      <div class="max-w-2xl">
+        <p class="eyebrow reveal text-brass">Outside work</p>
+        <h2 id="outside-title" class="reveal display-md mt-5">An athlete as well as a coach</h2>
+        <p class="reveal lead mt-7 text-ivory/90">
+          Ben competes in marathons and triathlons, cycles competitively and has a long-standing interest in rugby. He brings
+          the same discipline he expects of himself to every client he works with.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-wide py-24 sm:py-32" aria-labelledby="credentials-title">
+    <SectionHeader eyebrow="Credentials" title="Qualifications and experience" id="credentials-title" />
+    <div class="mt-14"><Credentials variant="grid" /></div>
+  </section>
+
+  <CTABanner />
+</BaseLayout>

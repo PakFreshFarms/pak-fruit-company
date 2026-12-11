@@ -1,0 +1,18 @@
+---
+interface Props { steps: { title: string; text: string }[]; tone?: 'light' | 'dark' }
+const { steps, tone = 'light' } = Astro.props;
+---
+
+<ol class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+  {
+    steps.map((step, i) => (
+      <li class:list={['reveal border-t pt-6', tone === 'dark' ? 'border-ivory/25' : 'border-ink/15']}>
+        <span class:list={['font-serif text-5xl italic', tone === 'dark' ? 'text-brass' : 'text-brass-deep']} aria-hidden="true">
+          {String(i + 1).padStart(2, '0')}
+        </span>
+        <h3 class="mt-4 text-2xl">{step.title}</h3>
+        <p class:list={['mt-3', tone === 'dark' ? 'text-ivory/80' : 'text-stone-dark']}>{step.text}</p>
+      </li>
+    ))
+  }
+</ol>
