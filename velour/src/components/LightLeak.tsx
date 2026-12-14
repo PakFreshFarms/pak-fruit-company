@@ -5,6 +5,8 @@ import { AbsoluteFill, interpolate, Easing, useCurrentFrame } from 'remotion';
  * A very soft, warm light leak that drifts across frame during a transition.
  * `center` is the frame where it peaks, `span` its total length in frames.
  * Peak opacity is deliberately low: it should be felt more than seen.
+ * Pure gradients, no CSS blur: large blur filters can corrupt frames in
+ * headless Chrome under load.
  */
 export const LightLeak: React.FC<{
   center: number;
@@ -25,16 +27,14 @@ export const LightLeak: React.FC<{
     <AbsoluteFill style={{ pointerEvents: 'none', mixBlendMode: 'screen', opacity }}>
       <AbsoluteFill
         style={{
-          background: `radial-gradient(ellipse 70% 45% at ${x}% ${y}%, rgba(255,176,96,0.85) 0%, rgba(232,120,60,0.45) 35%, rgba(120,40,10,0) 70%)`,
-          filter: 'blur(40px)',
+          background: `radial-gradient(ellipse 70% 45% at ${x}% ${y}%, rgba(255,176,96,0.8) 0%, rgba(245,150,80,0.6) 18%, rgba(232,120,60,0.38) 36%, rgba(180,80,30,0.15) 54%, rgba(120,40,10,0) 72%)`,
         }}
       />
       <AbsoluteFill
         style={{
           background: `radial-gradient(ellipse 30% 60% at ${x + (fromLeft ? 12 : -12)}% ${
             y + 10
-          }%, rgba(255,214,150,0.55) 0%, rgba(255,160,80,0) 70%)`,
-          filter: 'blur(60px)',
+          }%, rgba(255,214,150,0.5) 0%, rgba(255,190,115,0.28) 30%, rgba(255,160,80,0.08) 55%, rgba(255,160,80,0) 75%)`,
         }}
       />
     </AbsoluteFill>

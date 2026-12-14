@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useLayoutEffect, useMemo, useRef } from 'react';
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 import { geoGraticule10, geoInterpolate, geoOrthographic, geoPath, geoDistance } from 'd3-geo';
 import { feature } from 'topojson-client';
@@ -73,6 +73,36 @@ export const RouteGlobe: React.FC<{
     clamp,
   );
 
+  // Sphere, graticule and coastlines go to a <canvas>: a 1080x1920 SVG holding
+  // the 50m coastline can rasterise into corrupted tiles in headless Chrome.
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  useLayoutEffect(() => {
+    const ctx = canvasRef.current?.getContext('2d');
+    if (!ctx) return;
+    ctx.clearRect(0, 0, width, 1920);
+    const cpath = geoPath(projection, ctx);
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    cpath({ type: 'Sphere' });
+    ctx.fillStyle = 'rgba(245,240,232,0.012)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(245,240,232,0.16)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.beginPath();
+    cpath(GRATICULE);
+    ctx.strokeStyle = 'rgba(245,240,232,0.045)';
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+    ctx.beginPath();
+    cpath(LAND);
+    ctx.fillStyle = 'rgba(245,240,232,0.035)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(245,240,232,0.34)';
+    ctx.lineWidth = 1.05;
+    ctx.stroke();
+  });
+
   const visible = (c: City) => geoDistance([c.lon, c.lat], [lon, lat]) < Math.PI / 2;
 
   const label = (text: string, pt: [number, number] | null, opacity: number, below: boolean) =>
@@ -107,28 +137,20 @@ export const RouteGlobe: React.FC<{
           opacity: mapIn,
         }}
       />
-      <svg width={1080} height={1920} style={{ position: 'absolute', opacity: mapIn }}>
+      <canvas ref={canvasRef} width={width} height={1920} style={{ position: 'absolute', opacity: mapIn }} />
+      <svg width={width} height={1920} style={{ position: 'absolute', opacity: mapIn }}>
         <defs>
-          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="6" />
-          </filter>
-          <filter id="softglow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="2.2" />
-          </filter>
+          <radialGradient id="headglow">
+            <stop offset="0%" stopColor={COLORS.gold} stopOpacity={0.55} />
+            <stop offset="45%" stopColor={COLORS.gold} stopOpacity={0.18} />
+            <stop offset="100%" stopColor={COLORS.gold} stopOpacity={0} />
+          </radialGradient>
         </defs>
-        <path d={path({ type: 'Sphere' }) ?? ''} fill="rgba(245,240,232,0.012)" stroke="rgba(245,240,232,0.16)" strokeWidth={1} />
-        <path d={path(GRATICULE) ?? ''} fill="none" stroke="rgba(245,240,232,0.045)" strokeWidth={0.8} />
-        <path
-          d={path(LAND) ?? ''}
-          fill="rgba(245,240,232,0.035)"
-          stroke="rgba(245,240,232,0.34)"
-          strokeWidth={1.05}
-          strokeLinejoin="round"
-        />
-        {/* Gold route: blurred under-glow plus a crisp hairline */}
+        {/* Gold route: soft layered under-glow (no SVG filters) plus a crisp hairline */}
         {routeD && (
           <>
-            <path d={routeD} fill="none" stroke={COLORS.gold} strokeOpacity={0.55} strokeWidth={5} filter="url(#softglow)" />
+            <path d={routeD} fill="none" stroke={COLORS.gold} strokeOpacity={0.07} strokeWidth={12} strokeLinecap="round" />
+            <path d={routeD} fill="none" stroke={COLORS.gold} strokeOpacity={0.16} strokeWidth={6} strokeLinecap="round" />
             <path d={routeD} fill="none" stroke={COLORS.gold} strokeWidth={2} strokeLinecap="round" />
           </>
         )}
@@ -151,7 +173,7 @@ export const RouteGlobe: React.FC<{
         )}
         {head && draw > 0 && (
           <>
-            <circle cx={head[0]} cy={head[1]} r={16} fill={COLORS.gold} opacity={0.5 * headGlow} filter="url(#glow)" />
+            <circle cx={head[0]} cy={head[1]} r={26} fill="url(#headglow)" opacity={headGlow} />
             <circle cx={head[0]} cy={head[1]} r={4.2} fill={COLORS.goldLight} opacity={headGlow} />
           </>
         )}

@@ -36,7 +36,8 @@
       ],
       "originX": 0.5,
       "originY": 0.55,
-      "lightLeak": true
+      "lightLeak": true,
+      "transition": "dip"
     },
     {
       "src": "footage/jet-cabin-window.mp4",

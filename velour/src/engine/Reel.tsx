@@ -15,13 +15,31 @@ import '../brand/fonts';
 
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 
-/** Fades a segment in and out inside its own Sequence. */
-const SegmentFader: React.FC<{ placed: PlacedSegment; children: React.ReactNode }> = ({ placed, children }) => {
+/**
+ * Fades a segment in and out inside its own Sequence.
+ * `viaBlack` fades by laying black over the segment instead of changing its
+ * opacity. It looks identical for fades to/from black, and avoids headless
+ * Chrome tiling glitches when a large SVG with filters (the globe) is composited
+ * at partial opacity.
+ */
+const SegmentFader: React.FC<{ placed: PlacedSegment; viaBlack?: boolean; children: React.ReactNode }> = ({
+  placed,
+  viaBlack,
+  children,
+}) => {
   const frame = useCurrentFrame();
   const len = placed.to - placed.from;
   let o = 1;
   if (placed.fadeIn > 0) o *= interpolate(frame, [0, placed.fadeIn], [0, 1], clamp);
   if (placed.fadeOut > 0) o *= interpolate(frame, [len - placed.fadeOut, len], [1, 0], clamp);
+  if (viaBlack) {
+    return (
+      <AbsoluteFill>
+        {children}
+        <AbsoluteFill style={{ backgroundColor: '#000', opacity: 1 - o }} />
+      </AbsoluteFill>
+    );
+  }
   return <AbsoluteFill style={{ opacity: o }}>{children}</AbsoluteFill>;
 };
 
@@ -65,7 +83,11 @@ export const Reel: React.FC<{ config: ReelConfig }> = ({ config }) => {
       {/* Picture */}
       {tl.segments.map((p) => (
         <Sequence key={p.index} from={p.from} durationInFrames={p.to - p.from} name={`${p.segment.kind} ${p.index + 1}`}>
-          <SegmentFader placed={p}>
+          <SegmentFader
+            placed={p}
+            // Fades from/to black can be done with an overlay; crossfades need real opacity.
+            viaBlack={p.segment.kind === 'map' && (p.index === 0 || p.segment.transition === 'dip')}
+          >
             <SegmentBody seg={p.segment} len={p.to - p.from} bpm={tl.bpm} offsetIntoSeg={p.start - p.from} />
           </SegmentFader>
         </Sequence>

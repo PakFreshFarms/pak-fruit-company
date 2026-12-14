@@ -135,7 +135,7 @@ const main = async () => {
       x264Preset: 'slow',
       audioBitrate: '320k',
       concurrency: Number(process.env.CONCURRENCY ?? 4),
-      chromiumOptions: { gl: 'swangle' },
+      chromiumOptions: { gl: (process.env.REMOTION_GL as 'angle' | 'swangle' | 'swiftshader' | undefined) ?? 'angle' },
       browserExecutable,
       onProgress: ({ progress }) => {
         const pct = Math.floor(progress * 20) * 5;
