@@ -1,0 +1,115 @@
+{
+  "id": "london-to-male",
+  "title": "London to Malé",
+  "description": "A gold line from London to Malé, then a private flight into the Maldives.",
+  "template": "RouteMap",
+  "music": {
+    "src": "audio/music/silent-descent.mp3",
+    "startAt": 28.39,
+    "bpm": 69.97,
+    "volume": 0.9
+  },
+  "crossfadeBeats": 1.5,
+  "fadeInBeats": 1.5,
+  "map": {
+    "from": {
+      "name": "London",
+      "lon": -0.1276,
+      "lat": 51.5072
+    },
+    "to": {
+      "name": "Malé",
+      "lon": 73.5093,
+      "lat": 4.1755
+    },
+    "beats": 7,
+    "drawStartBeat": 1.5,
+    "drawBeats": 4
+  },
+  "shots": [
+    {
+      "src": "footage/jet-sunset.mp4",
+      "beats": 4.5,
+      "zoom": [
+        1.0,
+        1.05
+      ],
+      "originX": 0.5,
+      "originY": 0.55,
+      "lightLeak": true
+    },
+    {
+      "src": "footage/jet-cabin-window.mp4",
+      "beats": 4.5,
+      "offset": 0.3,
+      "zoom": [
+        1.0,
+        1.05
+      ],
+      "originX": 0.5,
+      "originY": 0.5
+    },
+    {
+      "src": "footage/maldives-villas.mp4",
+      "beats": 8,
+      "zoom": [
+        1.0,
+        1.07
+      ],
+      "originX": 0.5,
+      "originY": 0.62,
+      "lightLeak": false
+    }
+  ],
+  "lines": [
+    {
+      "text": "London to the *Maldives.*",
+      "inBeat": 6,
+      "outBeat": 10.25
+    },
+    {
+      "text": "Private. Seamless.",
+      "inBeat": 11,
+      "outBeat": 14.75
+    },
+    {
+      "text": "As it should be.",
+      "inBeat": 17,
+      "outBeat": 23,
+      "y": 560
+    }
+  ],
+  "sfx": [
+    {
+      "src": "audio/sfx/jet-cabin-hum.mp3",
+      "atBeat": 6,
+      "beats": 10,
+      "startAt": 2,
+      "volume": 0.12,
+      "fadeInBeats": 1.5,
+      "fadeOutBeats": 2.5
+    },
+    {
+      "src": "audio/sfx/deep-air-woosh.mp3",
+      "atBeat": 15.45,
+      "volume": 0.08
+    },
+    {
+      "src": "audio/sfx/ocean-ambience.mp3",
+      "atBeat": 15,
+      "beats": 9,
+      "startAt": 10,
+      "volume": 0.12,
+      "fadeInBeats": 2,
+      "fadeOutBeats": 2
+    }
+  ],
+  "endCard": {
+    "hit": {
+      "src": "audio/sfx/logo-hit.mp3",
+      "volume": 0.42,
+      "peakAt": 2.2,
+      "landAt": 0.45
+    }
+  }
+}

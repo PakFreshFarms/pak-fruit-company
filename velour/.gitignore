@@ -1,0 +1,10 @@
+node_modules/
+# Stock media is reproducible with `npm run assets` and may not be
+# redistributed as standalone files under its licences.
+footage/*.mp4
+footage/_raw/
+audio/**/*.mp3
+audio/**/*.wav
+public/grain/
+out/.tmp/
+.DS_Store

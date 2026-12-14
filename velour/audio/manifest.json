@@ -1,0 +1,20 @@
+{
+  "assets": [
+    {
+      "file": "music/silent-descent.mp3",
+      "kind": "music",
+      "id": "614",
+      "title": "Silent Descent",
+      "author": "Eugenio Mininni",
+      "page": "https://mixkit.co/free-stock-music/tag/piano/",
+      "license": "Mixkit Music Free License",
+      "note": "~69.97 BPM. First downbeat 0.95s, bar = 3.4305s. String bloom at 42.11s."
+    },
+    { "file": "sfx/logo-hit.mp3", "kind": "sfx", "id": "788", "title": "Big cinematic impact", "author": "Mixkit", "page": "https://mixkit.co/free-sound-effects/impact/", "license": "Mixkit Sound Effects Free License" },
+    { "file": "sfx/soft-swoosh.mp3", "kind": "sfx", "id": "1482", "title": "Ending wind swoosh", "author": "Mixkit", "page": "https://mixkit.co/free-sound-effects/whoosh/", "license": "Mixkit Sound Effects Free License" },
+    { "file": "sfx/deep-air-woosh.mp3", "kind": "sfx", "id": "2604", "title": "Deep air woosh", "author": "Mixkit", "page": "https://mixkit.co/free-sound-effects/whoosh/", "license": "Mixkit Sound Effects Free License" },
+    { "file": "sfx/ocean-ambience.mp3", "kind": "sfx", "id": "1191", "title": "Distant sea humming ambiance", "author": "Mixkit", "page": "https://mixkit.co/free-sound-effects/sea/", "license": "Mixkit Sound Effects Free License" },
+    { "file": "sfx/mountain-wind.mp3", "kind": "sfx", "id": "1267", "title": "Wind in the top of the mountain", "author": "Mixkit", "page": "https://mixkit.co/free-sound-effects/wind/", "license": "Mixkit Sound Effects Free License" },
+    { "file": "sfx/jet-cabin-hum.mp3", "kind": "sfx", "id": "1572", "title": "Plane engine hum in the track", "author": "Mixkit", "page": "https://mixkit.co/free-sound-effects/airplane/", "license": "Mixkit Sound Effects Free License" }
+  ]
+}

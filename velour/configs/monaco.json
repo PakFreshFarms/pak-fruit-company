@@ -1,0 +1,102 @@
+{
+  "id": "monaco",
+  "title": "Monaco",
+  "description": "A superyacht berth during Grand Prix week, arranged overnight.",
+  "template": "HybridStory",
+  "music": {
+    "src": "audio/music/silent-descent.mp3",
+    "startAt": 35.25,
+    "bpm": 69.97,
+    "volume": 0.9
+  },
+  "crossfadeBeats": 1.5,
+  "fadeInBeats": 1.5,
+  "shots": [
+    {
+      "src": "footage/monaco-superyacht.mp4",
+      "beats": 7,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "originX": 0.45,
+      "originY": 0.6
+    },
+    {
+      "src": "footage/monaco-harbor-golden.mp4",
+      "beats": 8,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "originX": 0.55,
+      "originY": 0.55,
+      "lightLeak": true
+    },
+    {
+      "src": "footage/monaco-champagne.mp4",
+      "beats": 9,
+      "offset": 0.3,
+      "zoom": [
+        1.0,
+        1.05
+      ],
+      "originX": 0.5,
+      "originY": 0.6
+    }
+  ],
+  "lines": [
+    {
+      "text": "Monaco.",
+      "inBeat": 1.5,
+      "outBeat": 5.5,
+      "size": 124,
+      "y": 760
+    },
+    {
+      "text": "A private berth.",
+      "inBeat": 7.75,
+      "outBeat": 11.25
+    },
+    {
+      "text": "During Grand Prix week.",
+      "inBeat": 11.5,
+      "outBeat": 15
+    },
+    {
+      "text": "Arranged *overnight.*",
+      "inBeat": 16.25,
+      "outBeat": 22.5,
+      "y": 800
+    }
+  ],
+  "sfx": [
+    {
+      "src": "audio/sfx/ocean-ambience.mp3",
+      "atBeat": 0,
+      "beats": 16,
+      "startAt": 3,
+      "volume": 0.13,
+      "fadeInBeats": 2,
+      "fadeOutBeats": 3
+    },
+    {
+      "src": "audio/sfx/deep-air-woosh.mp3",
+      "atBeat": 6.45,
+      "volume": 0.09
+    },
+    {
+      "src": "audio/sfx/soft-swoosh.mp3",
+      "atBeat": 13.95,
+      "volume": 0.06
+    }
+  ],
+  "endCard": {
+    "hit": {
+      "src": "audio/sfx/logo-hit.mp3",
+      "volume": 0.42,
+      "peakAt": 2.2,
+      "landAt": 0.45
+    }
+  }
+}

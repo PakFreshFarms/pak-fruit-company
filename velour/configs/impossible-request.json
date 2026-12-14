@@ -1,0 +1,79 @@
+{
+  "id": "impossible-request",
+  "title": "The Impossible Request",
+  "description": "A late-night call for dinner on a glacier, arranged in 72 hours.",
+  "template": "ImpossibleRequest",
+  "music": {
+    "src": "audio/music/silent-descent.mp3",
+    "startAt": 24.96,
+    "bpm": 69.97,
+    "volume": 0.9
+  },
+  "crossfadeBeats": 1.5,
+  "fadeInBeats": 1.5,
+  "storyBeats": 20,
+  "coda": {
+    "src": "footage/glacier-blue-hour.mp4",
+    "beats": 5,
+    "offset": 0.2,
+    "zoom": [
+      1.0,
+      1.06
+    ],
+    "originX": 0.5,
+    "originY": 0.4,
+    "transition": "dip"
+  },
+  "lines": [
+    {
+      "text": "A client called at 11pm.",
+      "inBeat": 0.75,
+      "outBeat": 4.6
+    },
+    {
+      "text": "He wanted dinner.",
+      "inBeat": 4.9,
+      "outBeat": 8.4
+    },
+    {
+      "text": "On a glacier.",
+      "inBeat": 8.7,
+      "outBeat": 12.2
+    },
+    {
+      "text": "In 72 hours.",
+      "inBeat": 12.5,
+      "outBeat": 16
+    },
+    {
+      "text": "*Arranged.*",
+      "inBeat": 16.4,
+      "outBeat": 19.9,
+      "size": 150
+    }
+  ],
+  "sfx": [
+    {
+      "src": "audio/sfx/deep-air-woosh.mp3",
+      "atBeat": 19.45,
+      "volume": 0.08
+    },
+    {
+      "src": "audio/sfx/mountain-wind.mp3",
+      "atBeat": 19.5,
+      "beats": 5.5,
+      "startAt": 4,
+      "volume": 0.14,
+      "fadeInBeats": 1.5,
+      "fadeOutBeats": 2
+    }
+  ],
+  "endCard": {
+    "hit": {
+      "src": "audio/sfx/logo-hit.mp3",
+      "volume": 0.42,
+      "peakAt": 2.2,
+      "landAt": 0.45
+    }
+  }
+}

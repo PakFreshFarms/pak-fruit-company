@@ -1,0 +1,136 @@
+{
+  "clips": [
+    {
+      "file": "monaco-superyacht.mp4",
+      "source": "mixkit",
+      "id": "5368",
+      "quality": "2160p",
+      "title": "Aerial view of a beautiful landscape of a small island",
+      "author": "Marco López (Mixkit contributor marcolopez)",
+      "page": "https://mixkit.co/free-stock-video/aerial-view-of-a-beautiful-landscape-of-a-small-island-5368/",
+      "license": "Mixkit Stock Video Free License",
+      "start": 2.0,
+      "duration": 8.5,
+      "cropX": [
+        0.15,
+        0.36
+      ],
+      "grade": {
+        "saturation": 0.85,
+        "warmth": -0.045,
+        "coolShadows": 0.05,
+        "exposure": -0.4,
+        "contrast": 1.08
+      }
+    },
+    {
+      "file": "monaco-harbor-golden.mp4",
+      "source": "mixkit",
+      "id": "40098",
+      "quality": "2160p",
+      "title": "Sunset seen from a pacific coast",
+      "author": "Marco López (Mixkit contributor marcolopez)",
+      "page": "https://mixkit.co/free-stock-video/sunset-seen-from-a-pacific-coast-40098/",
+      "license": "Mixkit Stock Video Free License",
+      "start": 4.0,
+      "duration": 9.0,
+      "cropX": 0.66,
+      "grade": {
+        "warmth": 0.035,
+        "exposure": -0.35,
+        "highlightRolloff": 0.03
+      }
+    },
+    {
+      "file": "monaco-champagne.mp4",
+      "source": "mixkit",
+      "id": "22739",
+      "quality": "1080p",
+      "title": "Pouring champagne into a glass goblet on a dark background",
+      "author": "Mixkit contributor arvizum",
+      "page": "https://mixkit.co/free-stock-video/pouring-champagne-into-a-glass-goblet-on-a-dark-background-22739/",
+      "license": "Mixkit Stock Video Free License",
+      "start": 5.0,
+      "duration": 8.5,
+      "grade": {
+        "warmth": 0.02
+      }
+    },
+    {
+      "file": "glacier-blue-hour.mp4",
+      "source": "mixkit",
+      "id": "3308",
+      "quality": "1080p",
+      "title": "Mist at the base of a snowy mountain",
+      "author": "Mixkit contributor rubenvelasco",
+      "page": "https://mixkit.co/free-stock-video/mist-at-the-base-of-a-snowy-mountain-3308/",
+      "license": "Mixkit Stock Video Free License",
+      "start": 1.5,
+      "duration": 7.0,
+      "grade": {
+        "warmth": -0.15,
+        "coolShadows": 0.08,
+        "exposure": -0.4,
+        "saturation": 0.9
+      }
+    },
+    {
+      "file": "jet-sunset.mp4",
+      "source": "mixkit",
+      "id": "40102",
+      "quality": "2160p",
+      "title": "Panorama from the window of an airplane at dusk",
+      "author": "Marco López (Mixkit contributor marcolopez)",
+      "page": "https://mixkit.co/free-stock-video/panorama-from-the-window-of-an-airplane-at-dusk-40102/",
+      "license": "Mixkit Stock Video Free License",
+      "start": 6.0,
+      "duration": 7.0,
+      "cropX": 0.62,
+      "grade": {
+        "warmth": 0.01
+      }
+    },
+    {
+      "file": "jet-cabin-window.mp4",
+      "source": "coverr",
+      "id": "F21jZVc0iT",
+      "quality": "1080p",
+      "url": "https://cdn.coverr.co/videos/coverr-serenity-in-the-skies/1080p.mp4?download=true",
+      "title": "Serene Aerial View from Airplane Window at Twilight",
+      "author": "Coverr",
+      "page": "https://coverr.co/videos/serenity-in-the-skies-F21jZVc0iT",
+      "license": "Coverr License (free for commercial use, no attribution required)",
+      "start": 0.5,
+      "duration": 9.5,
+      "cropX": [
+        0.2,
+        0.72
+      ],
+      "grade": {
+        "warmth": 0.03,
+        "exposure": -0.1
+      },
+      "note": "1080p source (Coverr 4K requires an account). Upscaled 1.78x after the 9:16 crop. Replace with a 4K cabin shot when available."
+    },
+    {
+      "file": "maldives-villas.mp4",
+      "source": "mixkit",
+      "id": "2892",
+      "quality": "1080p",
+      "title": "Bungalow stilt houses",
+      "author": "Mixkit contributor asadphoto",
+      "page": "https://mixkit.co/free-stock-video/bungalow-stilt-houses-2892/",
+      "license": "Mixkit Stock Video Free License",
+      "start": 1.0,
+      "duration": 9.5,
+      "cropX": 0.5,
+      "grade": {
+        "saturation": 0.74,
+        "exposure": -0.12,
+        "highlightRolloff": 0.04,
+        "warmth": 0.015
+      },
+      "note": "1080p source (no 4K overwater-villa footage exists on Mixkit or free Coverr). Upscaled 1.78x after the 9:16 crop."
+    }
+  ]
+}
