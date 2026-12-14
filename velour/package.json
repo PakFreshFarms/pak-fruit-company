@@ -1,0 +1,28 @@
+{
+  "name": "velour-reels",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VELOUR luxury concierge reel production system (Remotion)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:all": "tsx scripts/render-all.ts",
+    "render": "tsx scripts/render-all.ts --only",
+    "stills": "tsx scripts/stills.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.550",
+    "@remotion/cli": "^4.0.550",
+    "@remotion/google-fonts": "^4.0.550",
+    "@remotion/media-utils": "^4.0.550",
+    "@remotion/renderer": "^4.0.550",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  }
+}
