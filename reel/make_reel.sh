@@ -2,7 +2,7 @@
 # usage: reel/make_reel.sh [SONG] [OUT_DIR]   (defaults: first mp3/m4a in ./music, ./out)
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SONG="${1:-$(ls "$ROOT"/music/*.{mp3,m4a,MP3,M4A} 2>/dev/null | head -1)}"
+SONG="${1:-$(ls "$ROOT"/music/*.{mp3,m4a,MP3,M4A} 2>/dev/null | head -1 || true)}"
 OUT="${2:-$ROOT/out}"
 [ -n "$SONG" ] || { echo "no song found in $ROOT/music" >&2; exit 1; }
 mkdir -p "$OUT"

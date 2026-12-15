@@ -382,11 +382,15 @@ def light_leak(k, seed):
 
 
 def motion_blur_y(img, px):
+    """Vertical box blur of length px with clamped edges (no wrap-around)."""
+    px = int(px)
     if px < 2: return img
-    a = np.asarray(img).astype(np.float32); acc = np.zeros_like(a); n = 6
-    for i in range(n):
-        acc += np.roll(a, int(px * (i / (n - 1) - 0.5)), axis=0)
-    return Image.fromarray((acc / n).astype(np.uint8))
+    a = np.asarray(img).astype(np.float32)
+    h = px // 2
+    pad = np.concatenate([np.repeat(a[:1], h + 1, 0), a, np.repeat(a[-1:], h, 0)], 0)
+    c = np.cumsum(pad, 0)
+    out = (c[px:px + a.shape[0]] - c[:a.shape[0]]) / px
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
 
 
 def radial_zoom_blur(img, amount):
@@ -491,8 +495,7 @@ class Reel:
             cur = self.base(i, t)
             off = int(H * (1 - k))
             canvas = prev.copy(); canvas.paste(cur, (0, off))
-            canvas = Image.fromarray(np.roll(np.asarray(canvas), 0, 0))
-            img = motion_blur_y(canvas, 140 * (1 - k))
+            img = motion_blur_y(canvas, 90 * (1 - k))
         else:
             img = self.base(i, t)
         if trans == "leak":
