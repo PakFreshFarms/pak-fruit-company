@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #F6F3EE;
+  --color-paper-2: #EFEAE2;
+  --color-ink: #1C1B22;
+  --color-ink-soft: #4A4852;
+  --color-mute: #66626C;
+  --color-clay-deep: #96593D;
+  --color-indigo: #5B5F97;
+  --color-indigo-deep: #464A7E;
+  --color-clay: #C98B6B;
+  --color-line: #DDD6CB;
+
+  --font-serif: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --ease-lens: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-clay) 35%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-indigo);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-serif);
+  font-variation-settings: "opsz" 144;
+  letter-spacing: -0.02em;
+}
+@utility eyebrow {
+  @apply text-[0.7rem] font-medium uppercase tracking-[0.22em] text-indigo;
+}
+@utility container-lab {
+  @apply mx-auto w-full max-w-6xl px-6 sm:px-8 lg:px-10;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium
+    transition-all duration-500 ease-lens select-none;
+}
+@utility btn-ink {
+  @apply btn bg-ink text-paper hover:bg-indigo-deep hover:-translate-y-0.5
+    hover:shadow-[0_12px_30px_-12px_rgba(70,74,126,0.6)];
+}
+@utility btn-ghost {
+  @apply btn border border-ink/15 text-ink hover:border-ink/40 hover:bg-white/50;
+}
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.5s var(--ease-lens);
+  &:hover { background-size: 100% 1px; }
+}
+/* Fine paper grain for warmth, pure SVG, no image request */
+@utility grain {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.1 0 0 0 0 0.13 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* ---------- The lens: slow organic morph in the hero ---------- */
+@keyframes morph {
+  0%, 100% { border-radius: 46% 54% 52% 48% / 52% 46% 54% 48%; transform: rotate(0deg) scale(1); }
+  33%      { border-radius: 55% 45% 44% 56% / 47% 56% 44% 53%; transform: rotate(40deg) scale(1.04); }
+  66%      { border-radius: 43% 57% 58% 42% / 56% 43% 57% 44%; transform: rotate(-25deg) scale(0.97); }
+}
+@keyframes iris {
+  0%, 100% { transform: scale(1); }
+  45%      { transform: scale(0.78); }
+  60%      { transform: scale(0.82); }
+}
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(4%, -3%, 0); }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.lens-blob   { animation: morph 22s ease-in-out infinite; }
+.lens-iris   { animation: iris 11s ease-in-out infinite; transform-origin: center; }
+.lens-drift  { animation: drift 18s ease-in-out infinite; }
+.lens-rings  { animation: spin-slow 120s linear infinite; transform-origin: center; }
+.orbit-spin  { animation: spin-slow 90s linear infinite; transform-origin: 50% 50%; }
+
+@keyframes focus-in {
+  from { opacity: 0; filter: blur(var(--b, 14px)); transform: scale(var(--s, 1.02)); }
+  to   { opacity: 1; filter: blur(0); transform: none; }
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.focus-in { animation: focus-in var(--t, 1.8s) var(--ease-lens) var(--d, 0s) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .focus-in { animation: fade-in 0.4s ease both; }
+  html { scroll-behavior: auto; }
+  .lens-blob, .lens-iris, .lens-drift, .lens-rings, .orbit-spin { animation: none !important; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
