@@ -319,6 +319,45 @@ class Hook:
         return out.resize((W, H), Image.BICUBIC, box=(W / 2 - cw / 2 + sx, H / 2 - ch / 2 + sy, W / 2 + cw / 2 + sx, H / 2 + ch / 2 + sy))
 
 
+class HookVideo:
+    """Real stock footage of a night/dusk traffic jam, 9:16 crop with slow push-in, moody grade."""
+    CLIP = os.path.join(HERE, "..", "stock", "mixkit_28667_highway_heavy_traffic_night.mp4")
+    START, FX0, FX1, Z0, Z1 = 1.0, 0.29, 0.35, 1.0, 1.12
+
+    def __init__(self, dur):
+        self.dur = dur
+        n = int(math.ceil(dur * FPS)) + 2
+        probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                                "-of", "csv=p=0", self.CLIP], capture_output=True, text=True).stdout.strip().split(",")
+        self.w, self.h = int(probe[0]), int(probe[1])
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(self.START), "-i", self.CLIP, "-vf", f"fps={FPS}",
+                              "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+        self.frames = np.frombuffer(raw, np.uint8).reshape(-1, self.h, self.w, 3)
+        yy, xx = np.mgrid[0:H, 0:W]
+        r = np.sqrt(((xx - W / 2) / (W * 0.7)) ** 2 + ((yy - H * 0.45) / (H * 0.65)) ** 2)
+        self.vig = np.clip(1.0 - 0.5 * r ** 2, 0.3, 1)[..., None].astype(np.float32)
+
+    def frame(self, t, beats):
+        k = min(len(self.frames) - 1, int(t * FPS))
+        src = Image.fromarray(self.frames[k])
+        p = min(max(t / self.dur, 0), 1)
+        z = self.Z0 + (self.Z1 - self.Z0) * p
+        ch = self.h / z; cw = ch * 9 / 16
+        cx = (self.FX0 + (self.FX1 - self.FX0) * p) * self.w + 4 * math.sin(t * 13.1) * cw / W
+        cy = self.h / 2 + 3 * math.sin(t * 11.7 + 1) * ch / H
+        cx = min(max(cx, cw / 2), self.w - cw / 2); cy = min(max(cy, ch / 2), self.h - ch / 2)
+        img = src.resize((W, H), Image.LANCZOS, box=(cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2))
+        a = np.asarray(img).astype(np.float32) / 255.0
+        a = np.clip((a - 0.5) * 1.12 + 0.5, 0, 1) ** 1.1                       # contrast, a little darker
+        a[..., 0] *= 1.06; a[..., 2] *= 0.95                                    # push the reds / brake lights
+        pulse = 0.0
+        for b in beats:
+            if b <= t: pulse = max(pulse, math.exp(-(t - b) * 6))
+        a = a * self.vig * (0.86 + 0.08 * pulse)
+        a = a * 255 + np.random.default_rng(int(t * 1000)).normal(0, 4, (H // 2, W // 2, 1)).repeat(2, 0).repeat(2, 1)
+        return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+
 # ---------------------------------------------------------------- composition helpers
 VIG = None
 def vignette(a):
@@ -367,7 +406,7 @@ class Reel:
     def __init__(self, tl):
         self.cuts, self.end, self.beats = tl["cuts"], tl["end"], tl["beats"]
         assert len(self.cuts) == len(SCENES) + 1, "need hook_end + one cut per scene + end-card start"
-        self.hook = Hook()
+        self.hook = HookVideo(tl["cuts"][0] + 0.1)
         self.photos = [Photo(s) for s in SCENES] + [Photo(END)]
         self.starts = [0.0] + self.cuts
         self.stops = self.cuts + [self.end]
