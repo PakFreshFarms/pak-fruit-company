@@ -131,6 +131,309 @@
         "warmth": 0.015
       },
       "note": "1080p source (no 4K overwater-villa footage exists on Mixkit or free Coverr). Upscaled 1.78x after the 9:16 crop."
+    },
+    {
+      "file": "hype-city-night.mp4",
+      "source": "mixkit",
+      "id": "49878",
+      "quality": "1080p",
+      "title": "Big city at night from an aerial shot",
+      "author": "rubenvelasco",
+      "page": "https://mixkit.co/free-stock-video/big-city-at-night-from-an-aerial-shot-49878/",
+      "license": "Mixkit Stock Video Free License",
+      "start": 1,
+      "duration": 4,
+      "grade": {
+        "saturation": 1.12,
+        "contrast": 1.12,
+        "warmth": 0.015
+      }
+    },
+    {
+      "file": "hype-tower-night.mp4",
+      "source": "mixkit",
+      "id": "49875",
+      "quality": "1080p",
+      "title": "Panoramic aerial shot of a metropolis at night",
+      "author": "rubenvelasco",
+      "page": "https://mixkit.co/free-stock-video/panoramic-aerial-shot-of-a-metropolis-at-night-49875/",
+      "license": "Mixkit Stock Video Free License",
+      "start": 2,
+      "duration": 4,
+      "grade": {
+        "saturation": 1.12,
+        "contrast": 1.12,
+        "warmth": 0.015
+      }
+    },
+    {
+      "file": "hype-road-topdown.mp4",
+      "source": "mixkit",
+      "id": "49877",
+      "quality": "1080p",
+      "title": "General aerial view of a big city at night",
+      "author": "rubenvelasco",
+      "page": "https://mixkit.co/free-stock-video/general-aerial-view-of-a-big-city-at-night-49877/",
+      "license": "Mixkit Stock Video Free License",
+      "start": 3,
+      "duration": 4,
+      "grade": {
+        "saturation": 1.12,
+        "contrast": 1.12,
+        "warmth": 0.015
+      }
+    },
+    {
+      "file": "hype-road-topdown-2.mp4",
+      "source": "mixkit",
+      "id": "49876",
+      "quality": "1080p",
+      "title": "Avenue of a big city at night from the heights",
+      "author": "rubenvelasco",
+      "page": "https://mixkit.co/free-stock-video/avenue-of-a-big-city-at-night-from-the-heights-49876/",
+      "license": "Mixkit Stock Video Free License",
+      "start": 3,
+      "duration": 4,
+      "grade": {
+        "saturation": 1.12,
+        "contrast": 1.12,
+        "warmth": 0.015
+      }
+    },
+    {
+      "file": "hype-light-trails.mp4",
+      "source": "mixkit",
+      "id": "44691",
+      "quality": "1080p",
+      "title": "Abstract timelapse of cars in an avenue at dusk",
+      "author": "rubenvelasco",
+      "page": "https://mixkit.co/free-stock-video/abstract-timelapse-of-cars-in-an-avenue-at-dusk-44691/",
+      "license": "Mixkit Stock Video Free License",
+      "start": 0.5,
+      "duration": 4,
+      "grade": {
+        "saturation": 1.12,
+        "contrast": 1.12,
+        "warmth": 0.015
+      }
+    },
+    {
+      "file": "hype-watch-macro.mp4",
+      "source": "mixkit",
+      "id": "3673",
+      "quality": "1080p",
+      "title": "Machinery of a very close watch",
+      "author": "edgarfernandez",
+      "page": "https://mixkit.co/free-stock-video/machinery-of-a-very-close-watch-3673/",
+      "license": "Mixkit Stock Video Free License",
+      "start": 1,
+      "duration": 4,
+      "grade": {
+        "saturation": 1.12,
+        "contrast": 1.12,
+        "warmth": 0.015
+      }
+    },
+    {
+      "file": "hype-phone-call.mp4",
+      "source": "mixkit",
+      "id": "318",
+      "quality": "2160p",
+      "title": "Rooftop phone call by businesswoman",
+      "author": "marcolopez",
+      "page": "https://mixkit.co/free-stock-video/rooftop-phone-call-by-businesswoman-318/",
+      "license": "Mixkit Stock Video Free License",
+      "start": 0.5,
+      "duration": 5,
+      "grade": {
+        "saturation": 1.12,
+        "contrast": 1.12,
+        "warmth": 0.015
+      },
+      "cropX": 0.38
+    },
+    {
+      "file": "hype-car-taillight.mp4",
+      "source": "mixkit",
+      "id": "63",
+      "quality": "2160p",
+      "title": "Close up of red sports car",
+      "author": "marcolopez",
+      "page": "https://mixkit.co/free-stock-video/close-up-of-red-sports-car-63/",
+      "license": "Mixkit Stock Video Free License",
+      "start": 0.5,
+      "duration": 5,
+      "grade": {
+        "saturation": 1.12,
+        "contrast": 1.12,
+        "warmth": 0.015
+      },
+      "cropX": 0.62
+    },
+    {
+      "file": "hype-car-headlight.mp4",
+      "source": "mixkit",
+      "id": "49",
+      "quality": "2160p",
+      "title": "Closeup of red sports car",
+      "author": "marcolopez",
+      "page": "https://mixkit.co/free-stock-video/closeup-of-red-sports-car-49/",
+      "license": "Mixkit Stock Video Free License",
+      "start": 4.4,
+      "duration": 3,
+      "grade": {
+        "saturation": 1.12,
+        "contrast": 1.12,
+        "warmth": 0.015
+      },
+      "cropX": 0.55
+    },
+    {
+      "file": "hype-car-garage.mp4",
+      "source": "mixkit",
+      "id": "66",
+      "quality": "2160p",
+      "title": "Parked red sports car",
+      "author": "marcolopez",
+      "page": "https://mixkit.co/free-stock-video/parked-red-sports-car-66/",
+      "license": "Mixkit Stock Video Free License",
+      "start": 7,
+      "duration": 5,
+      "grade": {
+        "saturation": 1.12,
+        "contrast": 1.12,
+        "warmth": 0.015
+      },
+      "cropX": 0.3
+    },
+    {
+      "file": "hype-car-wheel.mp4",
+      "source": "mixkit",
+      "id": "74",
+      "quality": "2160p",
+      "title": "Red sports car",
+      "author": "franklandgrave",
+      "page": "https://mixkit.co/free-stock-video/red-sports-car-74/",
+      "license": "Mixkit Stock Video Free License",
+      "start": 1,
+      "duration": 5,
+      "grade": {
+        "saturation": 1.12,
+        "contrast": 1.12,
+        "warmth": 0.015
+      },
+      "cropX": 0.62
+    },
+    {
+      "file": "hype-speedboats.mp4",
+      "source": "mixkit",
+      "id": "5375",
+      "quality": "2160p",
+      "title": "Speedboats sailing in clear water",
+      "author": "marcolopez",
+      "page": "https://mixkit.co/free-stock-video/speedboats-sailing-in-clear-water-5375/",
+      "license": "Mixkit Stock Video Free License",
+      "start": 4,
+      "duration": 6,
+      "grade": {
+        "saturation": 1.05,
+        "contrast": 1.12,
+        "warmth": -0.02,
+        "exposure": -0.4
+      },
+      "cropX": 0.52
+    },
+    {
+      "file": "hype-motorboat-bay.mp4",
+      "source": "mixkit",
+      "id": "5006",
+      "quality": "2160p",
+      "title": "Motorboat sailing in a bay on a sunny day",
+      "author": "marcolopez",
+      "page": "https://mixkit.co/free-stock-video/motorboat-sailing-in-a-bay-on-a-sunny-day-5006/",
+      "license": "Mixkit Stock Video Free License",
+      "start": 5,
+      "duration": 6,
+      "grade": {
+        "saturation": 1.0,
+        "contrast": 1.12,
+        "warmth": -0.01,
+        "exposure": -0.2
+      },
+      "cropX": [
+        0.32,
+        0.5
+      ]
+    },
+    {
+      "file": "hype-sunset-sea.mp4",
+      "source": "mixkit",
+      "id": "38849",
+      "quality": "2160p",
+      "title": "Flying over the sea of a small gulf at sunset",
+      "author": "marcolopez",
+      "page": "https://mixkit.co/free-stock-video/flying-over-the-sea-of-a-small-gulf-at-sunset-38849/",
+      "license": "Mixkit Stock Video Free License",
+      "start": 3,
+      "duration": 6,
+      "grade": {
+        "saturation": 1.1,
+        "contrast": 1.1,
+        "warmth": 0.03,
+        "exposure": -0.15
+      },
+      "cropX": 0.3
+    },
+    {
+      "file": "hype-champagne-foam.mp4",
+      "source": "mixkit",
+      "id": "51631",
+      "quality": "1080p",
+      "title": "A champagne bottle fills up a flute glass till the foam reaches the top and spills",
+      "author": "mixkit",
+      "page": "https://mixkit.co/free-stock-video/a-champagne-bottle-fills-up-a-flute-glass-till-the-51631/",
+      "license": "Mixkit Stock Video Free License",
+      "start": 2,
+      "duration": 5,
+      "grade": {
+        "saturation": 1.12,
+        "contrast": 1.12,
+        "warmth": 0.015
+      }
+    },
+    {
+      "file": "hype-champagne-bubbles.mp4",
+      "source": "mixkit",
+      "id": "52415",
+      "quality": "1080p",
+      "title": "Close up shot of bubbly champagne falling into a wine glass over a black background",
+      "author": "mixkit",
+      "page": "https://mixkit.co/free-stock-video/close-up-shot-of-bubbly-champagne-falling-into-a-wine-52415/",
+      "license": "Mixkit Stock Video Free License",
+      "start": 1,
+      "duration": 5,
+      "grade": {
+        "saturation": 1.12,
+        "contrast": 1.12,
+        "warmth": 0.015
+      }
+    },
+    {
+      "file": "hype-cheers.mp4",
+      "source": "mixkit",
+      "id": "22738",
+      "quality": "1080p",
+      "title": "Couple clinking their glasses in a toast",
+      "author": "arvizum",
+      "page": "https://mixkit.co/free-stock-video/couple-clinking-their-glasses-in-a-toast-22738/",
+      "license": "Mixkit Stock Video Free License",
+      "start": 2,
+      "duration": 5,
+      "grade": {
+        "saturation": 1.12,
+        "contrast": 1.12,
+        "warmth": 0.015
+      }
     }
   ]
 }

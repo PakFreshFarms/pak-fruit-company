@@ -13,15 +13,20 @@ const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
  * band of gold light passes across it once, then the call to action settles
  * underneath. Grain is applied by the parent so it matches the film.
  */
-export const EndCard: React.FC<{ cta?: string }> = ({ cta = DEFAULT_CTA }) => {
+export const EndCard: React.FC<{ cta?: string; pace?: 'calm' | 'fast' }> = ({ cta = DEFAULT_CTA, pace = 'calm' }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const s = (sec: number) => sec * fps;
+  // 'fast' compresses every cue so the logo lands as a hit on the beat.
+  const k = pace === 'fast' ? 0.45 : 1;
+  const s = (sec: number) => sec * fps * k;
+  const fast = pace === 'fast';
 
   // Logo: 0 -> 1.3s
-  const logoIn = interpolate(frame, [s(0.05), s(1.3)], [0, 1], { ...clamp, easing: ease });
-  const logoScale = interpolate(logoIn, [0, 1], [1.025, 1]);
-  const logoBlur = (1 - logoIn) * 8;
+  const logoIn = fast
+    ? interpolate(frame, [0, 7], [0, 1], { ...clamp, easing: Easing.bezier(0.16, 1, 0.3, 1) })
+    : interpolate(frame, [s(0.05), s(1.3)], [0, 1], { ...clamp, easing: ease });
+  const logoScale = interpolate(logoIn, [0, 1], [fast ? 1.22 : 1.025, 1]);
+  const logoBlur = (1 - logoIn) * (fast ? 14 : 8);
   // Sub-line: 0.55 -> 1.55s
   const subIn = interpolate(frame, [s(0.55), s(1.55)], [0, 1], { ...clamp, easing: ease });
   // Light sweep: crosses the wordmark 0.45 -> 1.75s
@@ -37,7 +42,7 @@ export const EndCard: React.FC<{ cta?: string }> = ({ cta = DEFAULT_CTA }) => {
   // Glow behind the logo that blooms with the sweep.
   const glow = interpolate(sweep, [0, 0.5, 1], [0, 0.6, 0.18]) * logoIn;
 
-  const logoW = 640;
+  const logoW = fast ? 780 : 640;
   const logoH = (logoW * LOGO_HEIGHT) / LOGO_WIDTH;
 
   return (

@@ -56,3 +56,45 @@ The headline fonts load through `@remotion/google-fonts`. The logo font files ar
 ## Logo
 
 `logo/velour-logo*.svg` is a recreation of the VELOUR wordmark, made for these reels from the open-licence fonts above. The VELOUR name and brand belong to VELOUR.
+
+
+## Monaco hype reel (HypeReel), additional assets
+
+The Monaco reel also reuses `monaco-superyacht.mp4` and `monaco-harbor-golden.mp4` from the table above.
+
+| File (in `./footage`) | Source | Creator | Licence |
+|---|---|---|---|
+| `hype-city-night.mp4` | [Mixkit #49878: Big city at night from an aerial shot](https://mixkit.co/free-stock-video/big-city-at-night-from-an-aerial-shot-49878/) | rubenvelasco | Mixkit Stock Video Free License |
+| `hype-tower-night.mp4` | [Mixkit #49875: Panoramic aerial shot of a metropolis at night](https://mixkit.co/free-stock-video/panoramic-aerial-shot-of-a-metropolis-at-night-49875/) | rubenvelasco | Mixkit Stock Video Free License |
+| `hype-road-topdown.mp4` | [Mixkit #49877: General aerial view of a big city at night](https://mixkit.co/free-stock-video/general-aerial-view-of-a-big-city-at-night-49877/) | rubenvelasco | Mixkit Stock Video Free License |
+| `hype-road-topdown-2.mp4` | [Mixkit #49876: Avenue of a big city at night from the heights](https://mixkit.co/free-stock-video/avenue-of-a-big-city-at-night-from-the-heights-49876/) | rubenvelasco | Mixkit Stock Video Free License |
+| `hype-light-trails.mp4` | [Mixkit #44691: Abstract timelapse of cars in an avenue at dusk](https://mixkit.co/free-stock-video/abstract-timelapse-of-cars-in-an-avenue-at-dusk-44691/) | rubenvelasco | Mixkit Stock Video Free License |
+| `hype-watch-macro.mp4` | [Mixkit #3673: Machinery of a very close watch](https://mixkit.co/free-stock-video/machinery-of-a-very-close-watch-3673/) | edgarfernandez | Mixkit Stock Video Free License |
+| `hype-phone-call.mp4` | [Mixkit #318: Rooftop phone call by businesswoman](https://mixkit.co/free-stock-video/rooftop-phone-call-by-businesswoman-318/) | marcolopez | Mixkit Stock Video Free License |
+| `hype-car-taillight.mp4` | [Mixkit #63: Close up of red sports car](https://mixkit.co/free-stock-video/close-up-of-red-sports-car-63/) | marcolopez | Mixkit Stock Video Free License |
+| `hype-car-headlight.mp4` | [Mixkit #49: Closeup of red sports car](https://mixkit.co/free-stock-video/closeup-of-red-sports-car-49/) | marcolopez | Mixkit Stock Video Free License |
+| `hype-car-garage.mp4` | [Mixkit #66: Parked red sports car](https://mixkit.co/free-stock-video/parked-red-sports-car-66/) | marcolopez | Mixkit Stock Video Free License |
+| `hype-car-wheel.mp4` | [Mixkit #74: Red sports car](https://mixkit.co/free-stock-video/red-sports-car-74/) | franklandgrave | Mixkit Stock Video Free License |
+| `hype-speedboats.mp4` | [Mixkit #5375: Speedboats sailing in clear water](https://mixkit.co/free-stock-video/speedboats-sailing-in-clear-water-5375/) | marcolopez | Mixkit Stock Video Free License |
+| `hype-motorboat-bay.mp4` | [Mixkit #5006: Motorboat sailing in a bay on a sunny day](https://mixkit.co/free-stock-video/motorboat-sailing-in-a-bay-on-a-sunny-day-5006/) | marcolopez | Mixkit Stock Video Free License |
+| `hype-sunset-sea.mp4` | [Mixkit #38849: Flying over the sea of a small gulf at sunset](https://mixkit.co/free-stock-video/flying-over-the-sea-of-a-small-gulf-at-sunset-38849/) | marcolopez | Mixkit Stock Video Free License |
+| `hype-champagne-foam.mp4` | [Mixkit #51631: A champagne bottle fills up a flute glass till the foam reaches the top and spills](https://mixkit.co/free-stock-video/a-champagne-bottle-fills-up-a-flute-glass-till-the-51631/) | mixkit | Mixkit Stock Video Free License |
+| `hype-champagne-bubbles.mp4` | [Mixkit #52415: Close up shot of bubbly champagne falling into a wine glass over a black background](https://mixkit.co/free-stock-video/close-up-shot-of-bubbly-champagne-falling-into-a-wine-52415/) | mixkit | Mixkit Stock Video Free License |
+| `hype-cheers.mp4` | [Mixkit #22738: Couple clinking their glasses in a toast](https://mixkit.co/free-stock-video/couple-clinking-their-glasses-in-a-toast-22738/) | arvizum | Mixkit Stock Video Free License |
+
+**Music:** `audio/music/nav-trap.mp3`: *Nav Trap* by Arulo (Mixkit #275), under the Mixkit Music Free License (web, social and ads; not TV or radio broadcast).
+
+**Sound effects (Mixkit Sound Effects Free License):**
+
+| File (in `audio/`) | Mixkit effect |
+|---|---|
+| `sfx/riser-stutter.mp3` | Mixkit #1144 Short space stutter intro riser |
+| `sfx/impact-whoosh-deep.mp3` | Mixkit #1143 Cinematic whoosh deep impact |
+| `sfx/bass-hit-short.mp3` | Mixkit #2299 Short bass hit |
+| `sfx/whoosh-fast-cinematic.mp3` | Mixkit #1492 Cinematic whoosh fast transition |
+| `sfx/whoosh-fast.mp3` | Mixkit #1490 Fast whoosh transition |
+| `sfx/sweep-fast.mp3` | Mixkit #168 Fast air sweep transition |
+| `sfx/zoom-vacuum.mp3` | Mixkit #2608 Air zoom vacuum |
+| `sfx/shutter-click.mp3` | Mixkit #1430 Camera shutter hard click |
+| `sfx/car-drive-by.mp3` | Mixkit #1538 Fast car drive by |
+| `sfx/impact-trailer.mp3` | Mixkit #2909 Cool impact movie trailer |

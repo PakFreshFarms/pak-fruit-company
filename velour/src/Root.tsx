@@ -6,8 +6,15 @@ import { buildTimeline } from './lib/timeline';
 import { HybridStory } from './templates/HybridStory';
 import { ImpossibleRequest } from './templates/ImpossibleRequest';
 import { RouteMap } from './templates/RouteMap';
+import { HypeReel } from './hype/HypeReel';
+import { buildHypeTimeline } from './hype/timeline';
+import type { HypeReelConfig } from './hype/schema';
 
-type Props = { config: ReelConfig };
+type AnyConfig = ReelConfig | HypeReelConfig;
+type Props = { config: AnyConfig };
+
+const durationOf = (c: AnyConfig) =>
+  c.template === 'HypeReel' ? buildHypeTimeline(c).totalFrames : buildTimeline(c).totalFrames;
 
 const Template: React.FC<Props> = ({ config }) => {
   switch (config.template) {
@@ -17,16 +24,18 @@ const Template: React.FC<Props> = ({ config }) => {
       return <ImpossibleRequest config={config} />;
     case 'RouteMap':
       return <RouteMap config={config} />;
+    case 'HypeReel':
+      return <HypeReel config={config} />;
   }
 };
 
 const metadata: CalculateMetadataFunction<Props> = ({ props }) => ({
-  durationInFrames: buildTimeline(props.config).totalFrames,
+  durationInFrames: durationOf(props.config),
 });
 
 // Every JSON file in ./configs becomes a composition with the same id.
 const ctx = require.context('../configs', false, /\.json$/);
-const configs: ReelConfig[] = ctx.keys().map((k) => ctx(k) as ReelConfig);
+const configs: AnyConfig[] = ctx.keys().map((k) => ctx(k) as AnyConfig);
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -38,7 +47,7 @@ export const RemotionRoot: React.FC = () => (
         width={FORMAT.width}
         height={FORMAT.height}
         fps={FORMAT.fps}
-        durationInFrames={buildTimeline(c).totalFrames}
+        durationInFrames={durationOf(c)}
         defaultProps={{ config: c }}
         calculateMetadata={metadata}
       />

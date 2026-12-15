@@ -1,102 +1,496 @@
 {
   "id": "monaco",
   "title": "Monaco",
-  "description": "A superyacht berth during Grand Prix week, arranged overnight.",
-  "template": "HybridStory",
+  "description": "Grand Prix week, every berth sold out, one call at 11pm — arranged. Fast-cut hype reel.",
+  "template": "HypeReel",
   "music": {
-    "src": "audio/music/silent-descent.mp3",
-    "startAt": 35.25,
-    "bpm": 69.97,
-    "volume": 0.9
+    "src": "audio/music/nav-trap.mp3",
+    "startAt": 20.789,
+    "bpm": 143.55,
+    "volume": 1.0,
+    "cutAtEndCard": true
   },
-  "crossfadeBeats": 1.5,
-  "fadeInBeats": 1.5,
   "shots": [
     {
-      "src": "footage/monaco-superyacht.mp4",
-      "beats": 7,
+      "src": "footage/hype-city-night.mp4",
+      "beats": 2,
       "zoom": [
         1.0,
-        1.06
+        1.18
+      ]
+    },
+    {
+      "src": "footage/monaco-superyacht.mp4",
+      "beats": 2,
+      "offset": 1.5,
+      "zoom": [
+        1.05,
+        1.2
       ],
-      "originX": 0.45,
-      "originY": 0.6
+      "originY": 0.62,
+      "in": "whip-left"
     },
     {
       "src": "footage/monaco-harbor-golden.mp4",
-      "beats": 8,
+      "beats": 2,
+      "offset": 2,
       "zoom": [
-        1.0,
-        1.06
+        1.05,
+        1.16
       ],
-      "originX": 0.55,
-      "originY": 0.55,
-      "lightLeak": true
+      "in": "whip-left"
     },
     {
-      "src": "footage/monaco-champagne.mp4",
-      "beats": 9,
-      "offset": 0.3,
+      "src": "footage/hype-car-garage.mp4",
+      "beats": 2,
+      "offset": 0.5,
+      "zoom": [
+        1.08,
+        1.2
+      ],
+      "in": "flash"
+    },
+    {
+      "src": "footage/hype-watch-macro.mp4",
+      "beats": 2,
+      "offset": 0.5,
       "zoom": [
         1.0,
-        1.05
+        1.15
       ],
-      "originX": 0.5,
-      "originY": 0.6
+      "rotate": [
+        0,
+        4
+      ],
+      "in": "zoom"
+    },
+    {
+      "src": "footage/hype-phone-call.mp4",
+      "beats": 2,
+      "offset": 1,
+      "zoom": [
+        1.05,
+        1.15
+      ],
+      "in": "whip-up"
+    },
+    {
+      "src": "footage/hype-tower-night.mp4",
+      "beats": 2,
+      "offset": 0.5,
+      "zoom": [
+        1.0,
+        1.15
+      ]
+    },
+    {
+      "src": "footage/hype-road-topdown.mp4",
+      "beats": 1.5,
+      "offset": 0.5,
+      "zoom": [
+        1.0,
+        1.25
+      ],
+      "rotate": [
+        0,
+        -3
+      ],
+      "in": "zoom"
+    },
+    {
+      "src": "black",
+      "beats": 0.5
+    },
+    {
+      "src": "footage/hype-speedboats.mp4",
+      "beats": 2.53,
+      "offset": 0.5,
+      "zoom": [
+        1.1,
+        1.2
+      ],
+      "in": "flash"
+    },
+    {
+      "src": "footage/hype-car-taillight.mp4",
+      "beats": 2.53,
+      "offset": 0.5,
+      "zoom": [
+        1.05,
+        1.18
+      ],
+      "panX": [
+        2,
+        -2
+      ]
+    },
+    {
+      "src": "footage/hype-car-headlight.mp4",
+      "beats": 1.58,
+      "offset": 0.2,
+      "zoom": [
+        1.05,
+        1.15
+      ],
+      "in": "flash"
+    },
+    {
+      "src": "footage/monaco-superyacht.mp4",
+      "beats": 1.58,
+      "offset": 4,
+      "zoom": [
+        1.15,
+        1.3
+      ],
+      "originY": 0.65,
+      "in": "whip-left"
+    },
+    {
+      "src": "footage/hype-car-wheel.mp4",
+      "beats": 1.78,
+      "offset": 1,
+      "zoom": [
+        1.05,
+        1.15
+      ],
+      "rotate": [
+        -2,
+        1
+      ]
+    },
+    {
+      "src": "footage/hype-light-trails.mp4",
+      "beats": 1.86,
+      "offset": 0.5,
+      "zoom": [
+        1.0,
+        1.2
+      ],
+      "in": "zoom"
+    },
+    {
+      "src": "footage/hype-champagne-foam.mp4",
+      "beats": 1.53,
+      "offset": 0.4,
+      "zoom": [
+        1.05,
+        1.15
+      ],
+      "in": "flash"
+    },
+    {
+      "src": "footage/hype-road-topdown-2.mp4",
+      "beats": 1.44,
+      "offset": 0.5,
+      "zoom": [
+        1.0,
+        1.15
+      ],
+      "in": "whip-up"
+    },
+    {
+      "src": "footage/hype-champagne-bubbles.mp4",
+      "beats": 1.59,
+      "offset": 0.5,
+      "zoom": [
+        1.05,
+        1.15
+      ]
+    },
+    {
+      "src": "footage/hype-cheers.mp4",
+      "beats": 2.52,
+      "offset": 0.6,
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "in": "zoom"
+    },
+    {
+      "src": "footage/hype-sunset-sea.mp4",
+      "beats": 2.53,
+      "offset": 0.5,
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "in": "whip-left"
     }
   ],
-  "lines": [
+  "texts": [
     {
       "text": "Monaco.",
-      "inBeat": 1.5,
-      "outBeat": 5.5,
-      "size": 124,
-      "y": 760
+      "atBeat": 0,
+      "beats": 1.9,
+      "style": "slam",
+      "size": 180
+    },
+    {
+      "text": "Grand Prix week",
+      "atBeat": 2.1,
+      "beats": 1.8,
+      "style": "label",
+      "y": 960
+    },
+    {
+      "text": "Every berth.",
+      "atBeat": 4,
+      "beats": 1.95,
+      "style": "slam"
+    },
+    {
+      "text": "*Sold out.*",
+      "atBeat": 6,
+      "beats": 2,
+      "style": "stamp",
+      "size": 112
+    },
+    {
+      "text": "11:04 PM",
+      "atBeat": 8.1,
+      "beats": 1.85,
+      "style": "label",
+      "size": 40
+    },
+    {
+      "text": "One call.",
+      "atBeat": 10,
+      "beats": 1.95,
+      "style": "slam"
+    },
+    {
+      "text": "One impossible request.",
+      "atBeat": 12,
+      "beats": 3.4,
+      "style": "words",
+      "wordBeats": 0.5,
+      "size": 128
+    },
+    {
+      "text": "*Arranged.*",
+      "atBeat": 16,
+      "beats": 2.5,
+      "style": "slam",
+      "size": 190
     },
     {
       "text": "A private berth.",
-      "inBeat": 7.75,
-      "outBeat": 11.25
+      "atBeat": 18.6,
+      "beats": 2.4,
+      "style": "words",
+      "wordBeats": 0.5
     },
     {
-      "text": "During Grand Prix week.",
-      "inBeat": 11.5,
-      "outBeat": 15
+      "text": "Front row to the race.",
+      "atBeat": 22.64,
+      "beats": 3.1,
+      "style": "words",
+      "wordBeats": 0.5,
+      "size": 124
     },
     {
-      "text": "Arranged *overnight.*",
-      "inBeat": 16.25,
-      "outBeat": 22.5,
-      "y": 800
+      "text": "By *sunrise.*",
+      "atBeat": 27.86,
+      "beats": 2.9,
+      "style": "stamp",
+      "size": 104
+    },
+    {
+      "text": "Anything. *Anywhere.*",
+      "atBeat": 32.45,
+      "beats": 4.9,
+      "style": "words",
+      "wordBeats": 1.0,
+      "size": 140
+    }
+  ],
+  "accents": [
+    {
+      "atBeat": 0,
+      "shake": 10,
+      "punch": 0.04,
+      "flash": 0.55
+    },
+    {
+      "atBeat": 6,
+      "shake": 22,
+      "punch": 0.06
+    },
+    {
+      "atBeat": 16,
+      "shake": 28,
+      "punch": 0.09,
+      "leak": true
+    },
+    {
+      "atBeat": 18.53,
+      "shake": 11,
+      "punch": 0.035
+    },
+    {
+      "atBeat": 21.06,
+      "shake": 11,
+      "punch": 0.035
+    },
+    {
+      "atBeat": 22.64,
+      "shake": 11,
+      "punch": 0.035
+    },
+    {
+      "atBeat": 24.22,
+      "shake": 11,
+      "punch": 0.035
+    },
+    {
+      "atBeat": 27.86,
+      "shake": 11,
+      "punch": 0.035,
+      "leak": true
+    },
+    {
+      "atBeat": 29.39,
+      "shake": 11,
+      "punch": 0.035
+    },
+    {
+      "atBeat": 30.83,
+      "shake": 11,
+      "punch": 0.035
+    },
+    {
+      "atBeat": 31.92,
+      "shake": 11,
+      "punch": 0.035
+    },
+    {
+      "atBeat": 32.42,
+      "shake": 11,
+      "punch": 0.035
+    },
+    {
+      "atBeat": 34.94,
+      "shake": 11,
+      "punch": 0.035
     }
   ],
   "sfx": [
     {
-      "src": "audio/sfx/ocean-ambience.mp3",
+      "src": "audio/sfx/bass-hit-short.mp3",
       "atBeat": 0,
-      "beats": 16,
-      "startAt": 3,
-      "volume": 0.13,
-      "fadeInBeats": 2,
-      "fadeOutBeats": 3
+      "peakAt": 0.12,
+      "volume": 0.55
     },
     {
-      "src": "audio/sfx/deep-air-woosh.mp3",
-      "atBeat": 6.45,
-      "volume": 0.09
+      "src": "audio/sfx/bass-hit-short.mp3",
+      "atBeat": 6,
+      "peakAt": 0.12,
+      "volume": 0.7
     },
     {
-      "src": "audio/sfx/soft-swoosh.mp3",
-      "atBeat": 13.95,
-      "volume": 0.06
+      "src": "audio/sfx/riser-stutter.mp3",
+      "atBeat": 15.6,
+      "peakAt": 6.4,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/impact-whoosh-deep.mp3",
+      "atBeat": 16,
+      "peakAt": 0.61,
+      "volume": 0.85
+    },
+    {
+      "src": "audio/sfx/car-drive-by.mp3",
+      "atBeat": 18.53,
+      "peakAt": 1.22,
+      "volume": 0.45
+    },
+    {
+      "src": "audio/sfx/whoosh-fast-cinematic.mp3",
+      "atBeat": 2,
+      "peakAt": 1.1,
+      "volume": 0.32
+    },
+    {
+      "src": "audio/sfx/whoosh-fast-cinematic.mp3",
+      "atBeat": 4,
+      "peakAt": 1.1,
+      "volume": 0.32
+    },
+    {
+      "src": "audio/sfx/whoosh-fast-cinematic.mp3",
+      "atBeat": 10,
+      "peakAt": 1.1,
+      "volume": 0.32
+    },
+    {
+      "src": "audio/sfx/whoosh-fast.mp3",
+      "atBeat": 22.64,
+      "peakAt": 0.71,
+      "volume": 0.3
+    },
+    {
+      "src": "audio/sfx/whoosh-fast.mp3",
+      "atBeat": 29.39,
+      "peakAt": 0.71,
+      "volume": 0.3
+    },
+    {
+      "src": "audio/sfx/whoosh-fast.mp3",
+      "atBeat": 34.94,
+      "peakAt": 0.71,
+      "volume": 0.3
+    },
+    {
+      "src": "audio/sfx/zoom-vacuum.mp3",
+      "atBeat": 8,
+      "peakAt": 0.42,
+      "volume": 0.35
+    },
+    {
+      "src": "audio/sfx/zoom-vacuum.mp3",
+      "atBeat": 14,
+      "peakAt": 0.42,
+      "volume": 0.35
+    },
+    {
+      "src": "audio/sfx/zoom-vacuum.mp3",
+      "atBeat": 26,
+      "peakAt": 0.42,
+      "volume": 0.35
+    },
+    {
+      "src": "audio/sfx/zoom-vacuum.mp3",
+      "atBeat": 32.42,
+      "peakAt": 0.42,
+      "volume": 0.35
+    },
+    {
+      "src": "audio/sfx/shutter-click.mp3",
+      "atBeat": 6,
+      "peakAt": 0.17,
+      "volume": 0.3
+    },
+    {
+      "src": "audio/sfx/shutter-click.mp3",
+      "atBeat": 21.06,
+      "peakAt": 0.17,
+      "volume": 0.3
+    },
+    {
+      "src": "audio/sfx/shutter-click.mp3",
+      "atBeat": 27.86,
+      "peakAt": 0.17,
+      "volume": 0.3
     }
   ],
   "endCard": {
+    "seconds": 2.8,
     "hit": {
-      "src": "audio/sfx/logo-hit.mp3",
-      "volume": 0.42,
-      "peakAt": 2.2,
-      "landAt": 0.45
+      "src": "audio/sfx/impact-trailer.mp3",
+      "volume": 0.85,
+      "peakAt": 0.85
     }
   }
 }

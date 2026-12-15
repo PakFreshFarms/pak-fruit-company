@@ -10,11 +10,159 @@
       "license": "Mixkit Music Free License",
       "note": "~69.97 BPM. First downbeat 0.95s, bar = 3.4305s. String bloom at 42.11s."
     },
-    { "file": "sfx/logo-hit.mp3", "kind": "sfx", "id": "788", "title": "Big cinematic impact", "author": "Mixkit", "page": "https://mixkit.co/free-sound-effects/impact/", "license": "Mixkit Sound Effects Free License" },
-    { "file": "sfx/soft-swoosh.mp3", "kind": "sfx", "id": "1482", "title": "Ending wind swoosh", "author": "Mixkit", "page": "https://mixkit.co/free-sound-effects/whoosh/", "license": "Mixkit Sound Effects Free License" },
-    { "file": "sfx/deep-air-woosh.mp3", "kind": "sfx", "id": "2604", "title": "Deep air woosh", "author": "Mixkit", "page": "https://mixkit.co/free-sound-effects/whoosh/", "license": "Mixkit Sound Effects Free License" },
-    { "file": "sfx/ocean-ambience.mp3", "kind": "sfx", "id": "1191", "title": "Distant sea humming ambiance", "author": "Mixkit", "page": "https://mixkit.co/free-sound-effects/sea/", "license": "Mixkit Sound Effects Free License" },
-    { "file": "sfx/mountain-wind.mp3", "kind": "sfx", "id": "1267", "title": "Wind in the top of the mountain", "author": "Mixkit", "page": "https://mixkit.co/free-sound-effects/wind/", "license": "Mixkit Sound Effects Free License" },
-    { "file": "sfx/jet-cabin-hum.mp3", "kind": "sfx", "id": "1572", "title": "Plane engine hum in the track", "author": "Mixkit", "page": "https://mixkit.co/free-sound-effects/airplane/", "license": "Mixkit Sound Effects Free License" }
+    {
+      "file": "sfx/logo-hit.mp3",
+      "kind": "sfx",
+      "id": "788",
+      "title": "Big cinematic impact",
+      "author": "Mixkit",
+      "page": "https://mixkit.co/free-sound-effects/impact/",
+      "license": "Mixkit Sound Effects Free License"
+    },
+    {
+      "file": "sfx/soft-swoosh.mp3",
+      "kind": "sfx",
+      "id": "1482",
+      "title": "Ending wind swoosh",
+      "author": "Mixkit",
+      "page": "https://mixkit.co/free-sound-effects/whoosh/",
+      "license": "Mixkit Sound Effects Free License"
+    },
+    {
+      "file": "sfx/deep-air-woosh.mp3",
+      "kind": "sfx",
+      "id": "2604",
+      "title": "Deep air woosh",
+      "author": "Mixkit",
+      "page": "https://mixkit.co/free-sound-effects/whoosh/",
+      "license": "Mixkit Sound Effects Free License"
+    },
+    {
+      "file": "sfx/ocean-ambience.mp3",
+      "kind": "sfx",
+      "id": "1191",
+      "title": "Distant sea humming ambiance",
+      "author": "Mixkit",
+      "page": "https://mixkit.co/free-sound-effects/sea/",
+      "license": "Mixkit Sound Effects Free License"
+    },
+    {
+      "file": "sfx/mountain-wind.mp3",
+      "kind": "sfx",
+      "id": "1267",
+      "title": "Wind in the top of the mountain",
+      "author": "Mixkit",
+      "page": "https://mixkit.co/free-sound-effects/wind/",
+      "license": "Mixkit Sound Effects Free License"
+    },
+    {
+      "file": "sfx/jet-cabin-hum.mp3",
+      "kind": "sfx",
+      "id": "1572",
+      "title": "Plane engine hum in the track",
+      "author": "Mixkit",
+      "page": "https://mixkit.co/free-sound-effects/airplane/",
+      "license": "Mixkit Sound Effects Free License"
+    },
+    {
+      "file": "music/nav-trap.mp3",
+      "kind": "music",
+      "id": "275",
+      "title": "Nav Trap",
+      "author": "Arulo",
+      "page": "https://mixkit.co/free-stock-music/tag/fashion/",
+      "license": "Mixkit Music Free License",
+      "note": "143.55 BPM (beat 0.41797s). 808 drop at 27.47s."
+    },
+    {
+      "file": "sfx/riser-stutter.mp3",
+      "kind": "sfx",
+      "id": "1144",
+      "title": "Short space stutter intro riser",
+      "author": "Mixkit",
+      "page": "https://mixkit.co/free-sound-effects/",
+      "license": "Mixkit Sound Effects Free License"
+    },
+    {
+      "file": "sfx/impact-whoosh-deep.mp3",
+      "kind": "sfx",
+      "id": "1143",
+      "title": "Cinematic whoosh deep impact",
+      "author": "Mixkit",
+      "page": "https://mixkit.co/free-sound-effects/",
+      "license": "Mixkit Sound Effects Free License"
+    },
+    {
+      "file": "sfx/bass-hit-short.mp3",
+      "kind": "sfx",
+      "id": "2299",
+      "title": "Short bass hit",
+      "author": "Mixkit",
+      "page": "https://mixkit.co/free-sound-effects/",
+      "license": "Mixkit Sound Effects Free License"
+    },
+    {
+      "file": "sfx/whoosh-fast-cinematic.mp3",
+      "kind": "sfx",
+      "id": "1492",
+      "title": "Cinematic whoosh fast transition",
+      "author": "Mixkit",
+      "page": "https://mixkit.co/free-sound-effects/",
+      "license": "Mixkit Sound Effects Free License"
+    },
+    {
+      "file": "sfx/whoosh-fast.mp3",
+      "kind": "sfx",
+      "id": "1490",
+      "title": "Fast whoosh transition",
+      "author": "Mixkit",
+      "page": "https://mixkit.co/free-sound-effects/",
+      "license": "Mixkit Sound Effects Free License"
+    },
+    {
+      "file": "sfx/sweep-fast.mp3",
+      "kind": "sfx",
+      "id": "168",
+      "title": "Fast air sweep transition",
+      "author": "Mixkit",
+      "page": "https://mixkit.co/free-sound-effects/",
+      "license": "Mixkit Sound Effects Free License"
+    },
+    {
+      "file": "sfx/zoom-vacuum.mp3",
+      "kind": "sfx",
+      "id": "2608",
+      "title": "Air zoom vacuum",
+      "author": "Mixkit",
+      "page": "https://mixkit.co/free-sound-effects/",
+      "license": "Mixkit Sound Effects Free License"
+    },
+    {
+      "file": "sfx/shutter-click.mp3",
+      "kind": "sfx",
+      "id": "1430",
+      "title": "Camera shutter hard click",
+      "author": "Mixkit",
+      "page": "https://mixkit.co/free-sound-effects/",
+      "license": "Mixkit Sound Effects Free License"
+    },
+    {
+      "file": "sfx/car-drive-by.mp3",
+      "kind": "sfx",
+      "id": "1538",
+      "title": "Fast car drive by",
+      "author": "Mixkit",
+      "page": "https://mixkit.co/free-sound-effects/",
+      "license": "Mixkit Sound Effects Free License"
+    },
+    {
+      "file": "sfx/impact-trailer.mp3",
+      "kind": "sfx",
+      "id": "2909",
+      "title": "Cool impact movie trailer",
+      "author": "Mixkit",
+      "page": "https://mixkit.co/free-sound-effects/",
+      "license": "Mixkit Sound Effects Free License"
+    }
   ]
 }

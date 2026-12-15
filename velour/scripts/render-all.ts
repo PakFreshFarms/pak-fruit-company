@@ -15,6 +15,10 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { ReelConfig } from '../src/schema';
+import type { HypeReelConfig } from '../src/hype/schema';
+import { buildHypeTimeline } from '../src/hype/timeline';
+
+type AnyConfig = ReelConfig | HypeReelConfig;
 import { beatsToFrames, buildTimeline } from '../src/lib/timeline';
 
 const ROOT = path.resolve(__dirname, '..');
@@ -28,16 +32,32 @@ const only = onlyIdx >= 0 ? args[onlyIdx + 1]?.split(',') : null;
 
 const LOUDNESS = { I: -14, TP: -1.5, LRA: 11 };
 
-const loadConfigs = (): ReelConfig[] =>
+const loadConfigs = (): AnyConfig[] =>
   fs
     .readdirSync(CONFIG_DIR)
     .filter((f) => f.endsWith('.json'))
     .sort()
-    .map((f) => JSON.parse(fs.readFileSync(path.join(CONFIG_DIR, f), 'utf8')) as ReelConfig)
+    .map((f) => JSON.parse(fs.readFileSync(path.join(CONFIG_DIR, f), 'utf8')) as AnyConfig)
     .filter((c) => !only || only.includes(c.id));
 
+const validateHype = (c: HypeReelConfig) => {
+  const problems: string[] = [];
+  const tl = buildHypeTimeline(c);
+  const all = [c.music.src, ...(c.sfx ?? []).map((s) => s.src), ...c.shots.map((s) => s.src).filter((s) => s !== 'black')];
+  if (c.endCard?.hit) all.push(c.endCard.hit.src);
+  for (const f of all) if (!fs.existsSync(path.join(ROOT, 'public', f))) problems.push(`missing asset public/${f}`);
+  const sorted = [...c.texts].sort((a, b) => a.atBeat - b.atBeat);
+  for (let i = 1; i < sorted.length; i++)
+    if (sorted[i - 1].atBeat + sorted[i - 1].beats > sorted[i].atBeat + 1e-6)
+      problems.push(`texts "${sorted[i - 1].text}" and "${sorted[i].text}" overlap`);
+  const secs = tl.totalFrames / tl.fps;
+  if (secs < 12 || secs > 30) problems.push(`duration ${secs.toFixed(1)}s is outside 12-30s`);
+  return { problems, secs };
+};
+
 /** Catch the mistakes that would make a reel look cheap before spending a render on it. */
-const validate = (c: ReelConfig) => {
+const validate = (c: AnyConfig) => {
+  if (c.template === 'HypeReel') return validateHype(c);
   const problems: string[] = [];
   const tl = buildTimeline(c);
   const fps = tl.fps;

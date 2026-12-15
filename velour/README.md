@@ -157,3 +157,23 @@ python3 scripts/build-logo.py
 ```
 
 This requires the `fonttools` Python package.
+
+## HypeReel: the fast-cut template (used by `configs/monaco.json`)
+
+For reels that have to stop the scroll. The calm templates are kept in `configs/archive/`, which is not rendered. To render one of them again, move its file back into `configs/`.
+
+- **Shots** cut hard on the beat. Fractional beats are allowed, so you can cut exactly on the 808 kicks. Set `in` on a shot to choose how it arrives:
+  - `cut` (the default)
+  - `flash`: a bright frame
+  - `whip-left`, `whip-right`, `whip-up` or `whip-down`: a motion-blurred slide
+  - `zoom`: a punch through
+  - `dip`: a few frames of black
+
+  `"src": "black"` gives a beat of black before a drop.
+- **Shot movement:** use `zoom`, `panX` and `rotate` for a fast push on each shot, and `playbackRate` for slow or fast motion.
+- **Text styles:** `slam` (big serif crashing in), `stamp` (heavy uppercase with snapping tracking), `words` (one word per half beat) and `label` (typed-on caps on a dark band). Use `*word*` for gold.
+- **Accents:** `accents` adds camera shake, a scale punch, a flash or a warm light leak on any beat. Put them on the kicks.
+- **Sound effects:** each `sfx` entry has a `peakAt`, the second in the file where its hit happens. That moment is aligned exactly to `atBeat`.
+- **Music:** with `cutAtEndCard` (the default), the music stops dead as the logo slams in on the end-card hit.
+
+Nav Trap runs at 143.55 BPM (1 beat = 0.418s). Its 808 drop is at 27.47s. `startAt: 20.789` puts the drop on beat 16, which is 6.7s into the reel.
