@@ -415,9 +415,9 @@ export const S10: React.FC<SP> = ({d}) => {
     );
   }
   const g = f - cut, gd = d - cut;
-  const stretch = tween(g, 6, gd * 0.3) * (1 - tween(g, gd * 0.34, gd * 0.44));
-  const holding = g > gd * 0.42;
-  const card = pop(g, gd * 0.5);
+  const stretch = tween(g, 4, gd * 0.2) * (1 - tween(g, gd * 0.24, gd * 0.32));
+  const holding = g > gd * 0.3;
+  const card = pop(g, gd * 0.34);
   return (
     <AbsoluteFill>
       <Cam f={g} d={gd} s0={1.0} s1={1.07} ox={420} oy={1000}>
@@ -437,7 +437,7 @@ export const S10: React.FC<SP> = ({d}) => {
           <div style={{display: 'flex', alignItems: 'center', gap: 10, fontSize: 15, color: '#64748b', fontWeight: 600}}><div style={{width: 30, height: 30, borderRadius: 9, background: `linear-gradient(135deg, ${C.blue}, ${C.teal})`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Icon name="home" size={18} color="#fff" /></div>Buyer Assistant · now</div>
           <div style={{fontSize: 24, fontWeight: 800, color: '#0f172a', margin: '12px 0 10px'}}>New buyer</div>
           {['Pre-approved', 'Showing booked', 'Sat 10:00 AM · 14 Maple St'].map((t, i) => (
-            <div key={t} style={{display: 'flex', alignItems: 'center', gap: 10, fontSize: 18, fontWeight: 600, color: '#1e293b', margin: '8px 0', opacity: tween(g, gd * 0.55 + i * 6, gd * 0.55 + i * 6 + 8)}}><CheckBadge size={24} /> {t}</div>
+            <div key={t} style={{display: 'flex', alignItems: 'center', gap: 10, fontSize: 18, fontWeight: 600, color: '#1e293b', margin: '8px 0', opacity: tween(g, gd * 0.4 + i * 6, gd * 0.4 + i * 6 + 8)}}><CheckBadge size={24} /> {t}</div>
           ))}
         </div>
       </Phone>
