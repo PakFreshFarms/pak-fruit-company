@@ -1,0 +1,21 @@
+{
+  "name": "jessica-reel",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "stills": "node scripts/stills.mjs",
+    "render": "remotion render src/index.ts RealEstateReel out/real-estate-reel/reel_with_subs.mp4 && remotion render src/index.ts RealEstateReel-NoSubs out/real-estate-reel/reel_no_subs.mp4"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@remotion/cli": "^4.0.551",
+    "@remotion/fonts": "^4.0.551",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.551"
+  }
+}
