@@ -45,8 +45,8 @@ export const S1: React.FC<SP> = ({d}) => {
   const f = useCurrentFrame();
   const e = EV(1, d);
   const fly = pop(f, 0, 30, 15, 90);
-  const back = tween(f, e.stamp + 16, d - 4);
-  const daveK = pop(f, e.stamp + 22);
+  const back = tween(f, e.stamp + 12, e.stamp + 32);
+  const daveK = pop(f, e.stamp + 30);
   return (
     <AbsoluteFill>
       <NavyBG f={f} green={tween(f, e.stamp, e.stamp + 10)} />
