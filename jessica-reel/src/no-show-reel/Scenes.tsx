@@ -24,7 +24,7 @@ export const EV = (id: number, d: number): Record<string, number> => {
     case 10: return {msg: 8};
     case 11: return {reply: 4, slots: beat(11, 'AI', Math.round(d * 0.33)), tap: beat(11, 'AI', Math.round(d * 0.33)) + 40, open: beat(11, 'notified', Math.round(d * 0.6)), fill: beat(11, 'fill', Math.round(d * 0.8))};
     case 12: return {h1: Math.round(d * 0.2), h2: Math.round(d * 0.42), h3: Math.round(d * 0.64)};
-    case 13: return {c1: Math.max(4, beat(13, 'cleaners', 8)), c2: beat(13, 'plumbers', 30), c3: beat(13, 'plumbers', 30) + 16, c4: beat(13, 'inspectors', 60)};
+    case 13: { const c2 = Math.max(14, beat(13, 'plumbers', 30)); const c3 = c2 + 12; return {c1: 3, c2, c3, c4: Math.max(c3 + 12, beat(13, 'inspectors', 60))}; }
     case 14: return {sales: beat(14, 'Comment', Math.round(d * 0.55))};
     default: return {};
   }
