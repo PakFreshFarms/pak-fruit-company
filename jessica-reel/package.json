@@ -6,7 +6,9 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "stills": "node scripts/stills.mjs",
-    "render": "remotion render src/index.ts RealEstateReel out/real-estate-reel/reel_with_subs.mp4 && remotion render src/index.ts RealEstateReel-NoSubs out/real-estate-reel/reel_no_subs.mp4"
+    "render": "remotion render src/index.ts RealEstateReel out/real-estate-reel/reel_with_subs.mp4 && remotion render src/index.ts RealEstateReel-NoSubs out/real-estate-reel/reel_no_subs.mp4",
+    "sync:no-show": "node scripts/sync-no-show.mjs",
+    "render:no-show": "remotion render src/index.ts NoShowReel out/no-show-reel/reel_final.mp4 --audio-bitrate=192k && remotion render src/index.ts NoShowReel-NoCaptions out/no-show-reel/reel_no_captions.mp4 --audio-bitrate=192k"
   },
   "keywords": [],
   "author": "",
