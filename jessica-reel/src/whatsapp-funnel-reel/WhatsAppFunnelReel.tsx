@@ -130,7 +130,6 @@ export const WhatsAppFunnelReel: React.FC<WAProps> = ({captions}) => {
       {MUSIC && <Audio src={staticFile(MUSIC)} volume={(x) => MUSIC_VOLUME * Math.min(1, x / 20, (WA_TOTAL - x) / 45)} />}
       <SoundEffects />
       {captions && <Captions />}
-      <div style={abs({right: 40, bottom: 38, fontFamily: F, fontWeight: 600, fontSize: 30, color: 'rgba(55,65,81,.25)'})}>HF Designs</div>
     </AbsoluteFill>
   );
 };
